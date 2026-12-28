@@ -15,32 +15,28 @@
 
 /* 위는 지금 질문, 아래는 대화. 대화에서 "me"는 왼쪽 위, "friend"는 오른쪽 아래. */
 .stage {
+  --stage-em: clamp(1.5rem, 3.2vw, 2.4rem);
   --stage-pad: clamp(24px, 4vw, 48px);
   --question-size: clamp(1.05rem, 1.6vw, 1.3rem);
   display: flex;
   flex-direction: column;
-  gap: 0.6em;
-  /* em은 대화 글자 크기. 세로가 짧은 화면에서도 질문(2줄)과 가장 긴 두 발화
+  gap: calc(var(--stage-em) * 0.6);
+  /* --stage-em과 --question-size는 무대 높이와 간격의 기준이고 글자 크기가 아니다. 세로가 짧은 화면에서도 질문(2줄)과 가장 긴 두 발화
      (2줄 + 3줄)가 들어가도록, 필요할 때만 기본 높이보다 늘어난다. */
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
   height: max(
     clamp(380px, 55vh, 520px),
-    calc(8em + 3 * var(--question-size) + 2 * var(--stage-pad))
+    calc(8 * var(--stage-em) + 3 * var(--question-size) + 2 * var(--stage-pad))
   );
   padding: var(--stage-pad);
   background: var(--color-bg);
 }
 
 .question {
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   min-height: calc(var(--question-size) * 1.5);
   margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--question-size);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
   color: #ffffff;
-  word-break: keep-all;
   text-wrap: pretty;
 }
 
@@ -53,14 +49,10 @@
 }
 
 .line {
-  max-width: min(22em, 80%);
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
+  max-width: min(calc(var(--stage-em) * 22), 80%);
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 1em;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  word-break: keep-all;
   text-wrap: pretty;
 }
 
@@ -237,9 +229,9 @@
 }
 
 .time {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
   color: var(--color-text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -279,11 +271,11 @@
 
   /* 모바일은 질문 3줄, 두 자리 모두 3줄까지 고려한다. */
   .stage {
+    --stage-em: clamp(1.25rem, 5.2vw, 1.5rem);
     --stage-pad: 24px;
-    font-size: clamp(1.25rem, 5.2vw, 1.5rem);
     height: max(
       clamp(380px, 55vh, 520px),
-      calc(9.4em + 4.5 * var(--question-size) + 2 * var(--stage-pad))
+      calc(9.4 * var(--stage-em) + 4.5 * var(--question-size) + 2 * var(--stage-pad))
     );
     padding: var(--stage-pad) 12px;
   }

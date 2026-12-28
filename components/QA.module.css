@@ -6,36 +6,28 @@
 }
 
 .number {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   color: #6e6e6e;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  margin: 0 0 0.7em;
+  margin: 0 0 10.64px;
 }
 
 .question {
-  font-family: var(--font-display);
-  max-width: 25em;
-  font-weight: 600;
-  font-size: 1.5em;
-  line-height: 1.42;
-  letter-spacing: -0.025em;
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
+  max-width: calc(var(--space-em) * 37.5);
   color: #f2f2f2;
-  word-break: keep-all;
   text-wrap: pretty;
   margin: 0;
 }
 
 .word {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 5vw, 3rem);
-  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin: 1.4em 0;
+  margin: calc(clamp(1.8rem, 5vw, 3rem) * 1.4) 0;
 }
 
 .wordStrike {
@@ -46,14 +38,11 @@
 }
 
 .answer {
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   margin-top: clamp(16px, 2vw, 22px);
-  max-width: 36em;
-  font-size: 1em;
-  font-weight: 380;
-  line-height: 1.72;
-  letter-spacing: -0.012em;
+  max-width: calc(var(--space-em) * 36);
   color: #b8b8b8;
-  word-break: keep-all;
 }
 
 .answer > p:first-child:not(.empty)::before {
@@ -77,13 +66,10 @@
 
   .question {
     max-width: none;
-    line-height: 1.45;
   }
 
   .answer {
     max-width: none;
     margin-top: 16px;
-    font-size: 1em;
-    line-height: 1.7;
   }
 }

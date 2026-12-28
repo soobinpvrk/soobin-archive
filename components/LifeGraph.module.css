@@ -1,9 +1,9 @@
 .root {
   container-type: inline-size;
-  margin: 2.4em 0;
+  margin: calc(var(--space-em) * 2.4) 0;
   display: flex;
   flex-direction: column;
-  gap: 1.4em;
+  gap: calc(var(--space-em) * 1.4);
 }
 
 /* ---- 가로 그래프: 기준선 위에 노드, 라벨은 위아래로 번갈아 ---- */
@@ -42,20 +42,20 @@
 
 /* 버튼 상자는 이웃과 겹치므로 클릭은 노드·라벨에서만 받는다. */
 .node {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   --mark-half: 5px;
   --anchor: 50%;
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 9em;
+  width: 117px;
   padding: 0;
   border: none;
   background: none;
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.35;
   text-align: center;
   cursor: pointer;
   pointer-events: none;
@@ -79,10 +79,10 @@
   transform: translateX(-100%);
 }
 
-/* 양 끝 라벨은 한쪽으로만 뻗으므로, 두 칸 옆 라벨의 최대 반폭(4.5em)을 비켜 간다. */
+/* 양 끝 라벨은 한쪽으로만 뻗으므로, 두 칸 옆 라벨의 최대 반폭(58.5px)을 비켜 간다. */
 .first .label,
 .last .label {
-  max-width: min(9em, calc(100cqw * 2 / 11 - 4.5em - 6px));
+  max-width: min(117px, calc(100cqw * 2 / 11 - 58.5px - 6px));
 }
 
 .marker {
@@ -144,13 +144,13 @@
   top: calc(var(--line-y) + var(--mark-half));
 }
 
-/* 라벨 상자는 글자 폭에 맞춘다(최대 9em). 가운데 노드는 가운데 정렬, 양 끝은 안쪽으로. */
+/* 라벨 상자는 글자 폭에 맞춘다(최대 117px). 가운데 노드는 가운데 정렬, 양 끝은 안쪽으로. */
 .label {
   position: absolute;
   left: var(--anchor);
   width: max-content;
   /* 같은 쪽 이웃 라벨은 두 칸(2/11) 떨어져 있다. 좁은 폭에서도 8px 이상 벌어지게. */
-  max-width: min(9em, calc(100cqw * 2 / 11 - 8px));
+  max-width: min(117px, calc(100cqw * 2 / 11 - 8px));
   transform: translateX(calc(var(--anchor) * -1));
   display: flex;
   flex-direction: column;
@@ -179,13 +179,7 @@
   color: #6e6e6e;
 }
 
-.edge .title {
-  font-weight: 700;
-}
-
 .meta {
-  font-family: var(--font-display);
-  font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-dim);
 }
@@ -212,20 +206,21 @@
 /* ---- 범례 ---- */
 
 .legend {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 12px;
   color: var(--color-text-dim);
 }
 
 .legend li {
   display: flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 7.2px;
 }
 
 /* ---- 본문 폭 640px 미만: 세로 그래프 ---- */
@@ -253,7 +248,7 @@
   .node,
   .first,
   .last {
-    --row-mid: 9px;
+    --row-mid: 12px;
     position: relative;
     isolation: isolate;
     display: grid;
@@ -331,19 +326,16 @@
 }
 
 .modalYear {
-  font-family: var(--font-display);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
   color: #6e6e6e;
-  margin: 0 0 0.6em;
+  margin: 0 0 6.6px;
 }
 
 .modalTitle {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.1em;
   color: var(--color-text);
-  margin: 0 0 1em;
+  margin: 0 0 calc(var(--space-em) * 1.1);
 }
 
 .modalText {
@@ -359,7 +351,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  margin-top: 1.4em;
+  margin-top: calc(var(--space-em) * 1.4);
   overflow: hidden;
 }
 

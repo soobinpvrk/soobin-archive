@@ -37,10 +37,10 @@
 
 /* ── 정보 영역: Info | Author | Appears in | View ── */
 .info {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   row-gap: 40px;
   margin-bottom: 104px;
-  font-size: 0.9em;
-  line-height: 1.5;
 }
 
 .infoColumn {
@@ -49,13 +49,11 @@
 
 /* 칸 맨 위의 작은 라벨과, 칸 폭 전체에 긋는 선 */
 .infoLabel {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   margin: 0 0 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-body);
-  font-size: 0.9em;
-  font-weight: 400;
-  line-height: 1.4;
   color: var(--color-text-dim);
 }
 
@@ -66,7 +64,6 @@
 .aboutText {
   margin: 0 0 14px;
   color: var(--color-text);
-  word-break: keep-all;
 }
 
 .infoMeta {
@@ -77,7 +74,8 @@
 .metaRow {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  /* 최소 간격. 390px 폭에서 Modified와 날짜가 한 줄에 들어가는 값이다. */
+  gap: 6px;
   padding: 5px 0;
   border-bottom: 1px solid var(--color-border);
 }
@@ -193,11 +191,11 @@
 }
 
 .cellTitle {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   display: block;
   margin-top: 12px;
   overflow: hidden;
-  font-size: 0.9em;
-  line-height: 1.4;
   color: var(--color-text-dim);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -205,9 +203,9 @@
 }
 
 /* 제목이 없는 블록은 캡션 줄을 그리지 않고, 그 높이(위 여백 12px +
-   0.9em × 줄 높이 1.4)만큼 아래를 비워 칸 높이와 행 간격을 맞춘다. */
+   줄 높이)만큼 아래를 비워 칸 높이와 행 간격을 맞춘다. */
 .untitled {
-  padding-bottom: calc(12px + 0.9em * 1.4);
+  padding-bottom: calc(12px + var(--text-ui-leading));
 }
 
 .cellButton:hover .cellTitle,
@@ -253,6 +251,8 @@
 }
 
 .dropChip {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   position: absolute;
   left: 10px;
   bottom: 10px;
@@ -262,24 +262,20 @@
   border-radius: 4px;
   background: #262626;
   color: var(--color-text-dim);
-  font-size: 0.75em;
-  line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* ── 테이블 ── */
 .table {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9em;
-  line-height: 1.4;
 }
 
 .table th {
   padding: 0 0 10px;
-  font-family: var(--font-display);
-  font-weight: 700;
   text-align: left;
   color: var(--color-text-dim);
 }
@@ -303,7 +299,7 @@
 }
 
 .dateCol {
-  width: 9em;
+  width: calc(var(--space-em) * 8.1);
   color: var(--color-text-dim);
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -382,8 +378,8 @@
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
-  font-size: 1.05em;
-  line-height: 1;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   cursor: pointer;
   transition: border-color 0.15s ease;
 }
@@ -409,18 +405,15 @@
 }
 
 .panel {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   min-width: 0;
   padding: 96px clamp(var(--gutter), 3vw, 40px) 40px 0;
   overflow-y: auto;
-  font-size: 0.9em;
-  line-height: 1.55;
 }
 
 .panelTitle {
   margin-bottom: 4px;
-  font-size: 1.25em;
-  font-weight: 700;
-  word-break: keep-all;
 }
 
 .panelDate {
@@ -430,6 +423,8 @@
 }
 
 .panelDescription {
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   margin: 0;
   white-space: pre-line;
 }

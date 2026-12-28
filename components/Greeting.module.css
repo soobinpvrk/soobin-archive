@@ -6,12 +6,8 @@
 }
 
 .greeting {
-  /* minguhong.fyi의 한글 타이포그래피: Pretendard ExtraBold, 자간 0, 행간 1.625. */
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: clamp(3.2rem, 14vw, 9rem);
-  line-height: 1.625;
-  letter-spacing: normal;
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -23,24 +19,22 @@
 }
 
 .continuation {
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
   display: flex;
   align-items: center;
   justify-content: flex-start;
   min-width: 2.2em;
   /* 글자가 타이핑되기 전부터 한 줄 높이를 확보해, "저는"이 나타날 때
      블록 전체 높이가 변하지 않게 한다(위의 인사가 밀려 올라가지 않음). */
-  height: 1.2em;
-  margin: -0.24em 0 0;
-  font-family: var(--font-body);
-  font-size: clamp(3.2rem, 14vw, 9rem);
-  font-weight: 700;
-  line-height: 1.2;
+  height: var(--text-body-leading);
+  margin: 0;
   color: #ffffff;
 }
 
 .cursor {
   display: inline-block;
-  width: 0.04em;
+  width: 1px;
   height: 0.95em;
   margin-left: 0.12em;
   background: currentColor;

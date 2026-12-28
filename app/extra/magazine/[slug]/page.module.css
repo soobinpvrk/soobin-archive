@@ -1,6 +1,14 @@
 /* 화면 하나를 꽉 채우는 읽기 화면. 사이트 전역은 검은 바탕이라
    이 페이지에서만 밝은 회색 무대로 덮는다. */
 .page {
+  /* 매거진은 사이트 공통 타이포그래피를 따르지 않고 기존 서체를 그대로 쓴다. */
+  --font-display: "Helvetica Neue", Helvetica, Arial, var(--font-pretendard), sans-serif;
+  --font-body: var(--font-pretendard), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 380;
+  line-height: 1.8;
+  word-break: normal;
   position: fixed;
   inset: 0;
   display: flex;
@@ -87,6 +95,12 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
+}
+
+@media (min-width: 480px) {
+  .page {
+    font-size: 17px;
+  }
 }
 
 @media (max-width: 860px) {

@@ -6,17 +6,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1em;
+  gap: var(--space-em);
   flex-wrap: wrap;
   padding: 16px var(--gutter);
   background: var(--color-bg);
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95em;
-  letter-spacing: -0.01em;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   color: var(--color-text);
   text-decoration: none;
 }
@@ -29,19 +27,17 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em;
+  gap: calc(var(--space-em) * 0.5);
 }
 
 .chip {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   border-radius: 999px;
   border: 1px solid #3a3a3a;
   background: transparent;
   color: #e6e6e6;
-  padding: 6px 14px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1;
+  padding: 1px 14px;
   text-decoration: none;
   white-space: nowrap;
 }

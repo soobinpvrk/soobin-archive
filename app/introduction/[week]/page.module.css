@@ -17,15 +17,15 @@
 }
 
 .weekLabel {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
   color: var(--color-text-dim);
-  margin-bottom: 0.6em;
+  margin-bottom: calc(var(--space-em) * 0.6);
 }
 
-/* 글꼴·크기·굵기·자간은 SectionTitle.module.css의 .heading과 공유한다. */
+/* 글자 크기와 색은 SectionTitle.module.css의 .heading과 공유한다. */
 .title {
-  margin-bottom: 0.5em;
+  margin-bottom: calc(clamp(1.85rem, 2.5vw, 2.3rem) * 0.5);
 }
 
 .body {
