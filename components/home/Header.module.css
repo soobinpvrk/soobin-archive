@@ -1,0 +1,143 @@
+/* 배경이 없어 칸 사이 틈으로 아래의 작업이 비친다. 틈은 눌리지 않게 비워 둔다.
+   globals.css에서 body가 스크롤 상자가 되어 sticky가 듣지 않으므로 fixed로 고정한다. */
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  color: var(--color-invert-text);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
+  pointer-events: none;
+}
+
+.header button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header button:focus-visible {
+  outline: 1px solid var(--color-invert-text);
+  outline-offset: -4px;
+}
+
+.header .cell {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--color-text);
+  pointer-events: auto;
+}
+
+.home {
+  grid-column: span 2;
+}
+
+.header .menu {
+  display: none;
+}
+
+.filters {
+  display: contents;
+}
+
+.filter {
+  position: relative;
+  display: flex;
+  height: 40px;
+  background: var(--color-text);
+  pointer-events: auto;
+}
+
+.header .name {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header .clear {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.options {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  max-height: calc(100vh - 52px);
+  max-height: calc(100dvh - 52px);
+  overflow-y: auto;
+}
+
+.header .option {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-text);
+  background: var(--color-menu);
+  color: var(--color-text);
+}
+
+.header .option:focus-visible {
+  outline-color: currentColor;
+}
+
+.header .option:hover,
+.header .option[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-invert-text);
+}
+
+.space {
+  height: 52px;
+}
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home {
+    grid-column: auto;
+  }
+
+  .header .menu {
+    display: block;
+  }
+
+  .filters {
+    display: none;
+  }
+
+  .filtersOpen {
+    display: contents;
+  }
+
+  .options {
+    max-height: 50vh;
+  }
+
+  .spaceOpen {
+    height: 144px;
+  }
+}

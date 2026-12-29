@@ -1,0 +1,93 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.lines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, calc(var(--text-body-leading) * -1));
+}
+
+/* 비어 있어도 한 줄 높이를 지켜 두 줄의 자리가 움직이지 않는다. */
+.lines > span {
+  display: block;
+  height: var(--text-body-leading);
+}
+
+/* 좌우 여백의 합이 폭만큼 음수라, 커서가 글자의 가운데 정렬을 밀지 않는다. */
+.cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-right: -7px;
+  margin-left: 6px;
+  vertical-align: -0.15em;
+  background: currentColor;
+}
+
+.blinking {
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.hint {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  left: 0;
+  margin: 0;
+  color: var(--color-text-dim);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
+  text-align: center;
+  animation: late 2.5s linear;
+}
+
+@keyframes late {
+  0%,
+  60% {
+    opacity: 0;
+  }
+}
+
+/* 화면 전체가 버튼이다. */
+.open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.open:focus-visible {
+  outline: 1px solid var(--color-text-dim);
+  outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 스크립트가 완성된 문장으로 바꾸기 전의 첫 장면은 보이지 않게 한다. */
+  .lines[data-first] {
+    visibility: hidden;
+  }
+
+  .blinking,
+  .hint {
+    animation: none;
+  }
+}

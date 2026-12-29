@@ -1,0 +1,39 @@
+.footer {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 6px;
+  padding: 24px 6px 48px;
+  font-size: var(--text-ui);
+  line-height: 26px;
+}
+
+.footer > * {
+  margin: 0;
+  padding: 12px;
+  border-top: 1px solid var(--color-text);
+}
+
+/* 사이트에서 두 글자 크기를 벗어나는 유일한 곳 */
+.name {
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.name span {
+  display: block;
+}
+
+.about {
+  grid-column: span 2;
+}
+
+@media (max-width: 760px) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .about {
+    grid-column: auto;
+  }
+}

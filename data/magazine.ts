@@ -31,7 +31,7 @@ export type Magazine = {
 
 export const INTERVIEWER: Magazine = {
   slug: "interviewer",
-  label: "인터뷰어 수빈",
+  label: "나를 움직일 방법",
   title: "EXPLORATION",
   subtitle: "권한 없이, 사람을 움직이는 일",
   pageCount: 52,
@@ -55,7 +55,7 @@ export const INTERVIEWER: Magazine = {
 
 export const INTERVIEWEE: Magazine = {
   slug: "interviewee",
-  label: "인터뷰이 수빈",
+  label: "재미와 자유",
   title: "EXPLORATION",
   subtitle: "장난을 건네는 사람, 혼자 충전하는 사람",
   pageCount: 56,

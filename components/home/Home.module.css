@@ -1,0 +1,40 @@
+/* 도입과 목록 중 하나만 보인다. data-works는 components/home/view.ts가 붙인다. */
+:global(html[data-works]) .intro {
+  display: none;
+}
+
+:global(html:not([data-works])) .works {
+  display: none;
+}
+
+.works {
+  width: 100%;
+}
+
+.entering header {
+  animation: drop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
+}
+
+.entering main {
+  animation: come 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-120%);
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entering header,
+  .entering main {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pretendard } from "./fonts";
+import { VIEW_SCRIPT } from "@/components/home/view";
+import { hanjaName, pretendard } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,8 +11,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={pretendard.variable}>
+    <html
+      lang="ko"
+      className={`${pretendard.variable} ${hanjaName.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: VIEW_SCRIPT }} />
         {children}
       </body>
     </html>
