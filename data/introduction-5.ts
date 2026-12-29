@@ -59,7 +59,7 @@ export const IMAGES: ArchiveImage[] = [
   },
   {
     id: "06",
-    src: "/introduction/5/06.jpg",
+    src: "/introduction/5/06-v2.jpg",
     title: "",
     date: "2026/10/19",
     description: "",
