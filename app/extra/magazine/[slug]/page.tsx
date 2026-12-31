@@ -31,8 +31,8 @@ export async function generateMetadata({
   };
 }
 
-/** 표지는 한 장, 본문은 perFace쪽씩 묶는다. */
-function facesOf(magazine: Magazine, perFace: 1 | 2): Face[] {
+/** 표지는 한 장, 본문은 두 쪽씩 묶는다. */
+function facesOf(magazine: Magazine): Face[] {
   const { pageCount, label } = magazine;
   const total = magazineFolio(magazine, pageCount - 1);
 
@@ -50,18 +50,14 @@ function facesOf(magazine: Magazine, perFace: 1 | 2): Face[] {
     return {
       page: pages[0],
       label: cover ?? `${pages.map((p) => magazineFolio(magazine, p)).join("–")} / ${total}`,
-      /* 앞표지는 오른쪽, 뒤표지는 왼쪽이다. 한 쪽씩 볼 때는 모두 오른쪽에 놓는다. */
-      ...(second
-        ? { left: first, right: second }
-        : perFace === 2 && pages[0] === pageCount
-          ? { left: first }
-          : { right: first }),
+      /* 앞표지는 오른쪽, 뒤표지는 왼쪽이다. */
+      ...(pages[0] === 1 ? { right: first } : { left: first, right: second }),
     };
   };
 
   const faces = [face([1])];
-  for (let p = 2; p < pageCount; p += perFace) {
-    faces.push(face(perFace === 2 ? [p, p + 1] : [p]));
+  for (let p = 2; p < pageCount; p += 2) {
+    faces.push(face([p, p + 1]));
   }
   faces.push(face([pageCount]));
   return faces;
@@ -82,10 +78,8 @@ export default async function MagazinePage({
       <main className={main.main}>
         <Book
           href={href}
-          faces={facesOf(magazine, 2)}
+          faces={facesOf(magazine)}
           ratio={(magazine.pageWidth * 2) / magazine.pageHeight}
-          narrowFaces={facesOf(magazine, 1)}
-          narrowRatio={magazine.pageWidth / magazine.pageHeight}
           chapters={magazine.chapters.map((c) => ({
             ...c,
             folio: String(magazineFolio(magazine, c.page) ?? ""),

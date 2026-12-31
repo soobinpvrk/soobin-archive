@@ -42,8 +42,6 @@ type Props = {
   ratio: number;
   /** 760px 이하에서 대신 쓰는 면 */
   narrowFaces?: Face[];
-  /** 760px 이하에서 한 쪽씩 볼 때 그 쪽의 비율. 이때 면은 오른쪽만 쓴다. */
-  narrowRatio?: number;
   chapters?: Chapter[];
 };
 
@@ -57,8 +55,6 @@ const ease = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2);
 
 /** 책을 옮겨 책등이나 한 장짜리 표지를 가운데에 놓는 거리(%) */
 const shiftOf = ({ left, right }: Face) => (left && right ? 0 : right ? -25 : 25);
-
-const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const NARROW = "(max-width: 760px)";
 
@@ -80,7 +76,6 @@ export function Book({
   faces: wideFaces,
   ratio,
   narrowFaces,
-  narrowRatio,
   chapters,
 }: Props) {
   const narrow = useNarrow();
@@ -91,7 +86,6 @@ export function Book({
   /** 한 번 펼친 쪽. 되돌아갈 때 다시 부르지 않게 그림을 들고 있는다. */
   const [seen, setSeen] = useState<number[]>([]);
   const spread = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const tocButton = useRef<HTMLButtonElement>(null);
   const toc = useRef<HTMLOListElement>(null);
 
@@ -111,13 +105,12 @@ export function Book({
     if (tocOpen) toc.current?.scrollIntoView({ block: "nearest" });
   }, [tocOpen]);
 
-  const single = narrow && narrowRatio !== undefined;
   const turning = turn?.faces === faces ? turn : null;
   const before = turning ? faces[Math.min(turning.from, turning.to)] : face;
   const after = turning ? faces[Math.max(turning.from, turning.to)] : face;
   const leaf = turning && {
     front: before.right,
-    back: single ? undefined : after.left,
+    back: after.left,
     fade: undefined,
     /* 목차로 여러 장을 건너뛸 때는 두 면의 종이로 한 번만 넘긴다. */
     ...(Math.abs(turning.to - turning.from) === 1 ? before.leaf : undefined),
@@ -147,8 +140,7 @@ export function Book({
       const p = forward ? ease(passed) : 1 - ease(passed);
       const lift = Math.sin(p * Math.PI);
       book!.style.setProperty("--shift", `${x0 + (x1 - x0) * p}%`);
-      /* 한 쪽씩 볼 때는 뒷면이 없어 옆으로 서면서 사라진다. */
-      if (sheet) sheet.style.transform = `rotateY(${(single ? -90 : -180) * p}deg)`;
+      if (sheet) sheet.style.transform = `rotateY(${-180 * p}deg)`;
       for (const { side, strength } of shades) {
         side?.style.setProperty("--shade", String(lift * strength(p)));
       }
@@ -162,30 +154,16 @@ export function Book({
     }
     draw(start);
     return () => cancelAnimationFrame(frame);
-  }, [turning, before, after, single, fade]);
-
-  /** 한 쪽씩 볼 때, 책과 쪽 번호가 화면에 다 보이지 않으면 고정된 헤더 아래로 맞춘다. */
-  function keepInView() {
-    const top = spread.current?.getBoundingClientRect().top;
-    const bottom = bar.current?.getBoundingClientRect().bottom;
-    const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-    if (top === undefined || bottom === undefined) return;
-    if (top >= header && bottom <= window.innerHeight) return;
-    window.scrollTo({
-      top: window.scrollY + top - header - 12,
-      behavior: prefersStill() ? "auto" : "smooth",
-    });
-  }
+  }, [turning, before, after, fade]);
 
   /** 넘어가는 중이면 그 자리에서 끝내고 새로 넘긴다. */
   function turnTo(target: number) {
     const to = indexOf(target);
     setPage(target);
-    /* 목차가 접힌 뒤의 자리를 잰다. */
-    if (single) requestAnimationFrame(keepInView);
     if (to === index) return;
     if (!seen.includes(face.page)) setSeen([...seen, face.page]);
-    setTurn(prefersStill() ? null : { faces, from: index, to });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTurn(still ? null : { faces, from: index, to });
   }
 
   /* 앞뒤 세 면과 이미 본 면, 목차를 펼치면 거기서 갈 수 있는 면까지 미리 불러온다. */
@@ -199,13 +177,8 @@ export function Book({
     turnTo(target);
     setTocOpen(false);
     tocButton.current?.focus({ preventScroll: true });
-    if (!single) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
-
-  const ratios = {
-    "--ratio": ratio,
-    "--ratio-narrow": narrowRatio ?? ratio,
-  } as CSSProperties;
 
   return (
     <>
@@ -214,14 +187,14 @@ export function Book({
         onPrev={index > 0 ? () => turnTo(prevPage) : undefined}
         onNext={index < last ? () => turnTo(nextPage) : undefined}
       >
-        <div className={`${styles.book} ${narrowRatio ? styles.single : ""}`} style={ratios}>
+        <div className={styles.book} style={{ "--ratio": ratio } as CSSProperties}>
           <Waiting faces={waiting} />
           <div
             ref={spread}
             className={`${styles.spread} ${turning ? styles.turning : ""}`}
             style={{ "--shift": `${shiftOf(face)}%` } as CSSProperties}
           >
-            {before.left && !single && (
+            {before.left && (
               <Side key={`left-${before.page}`} part="left" layers={before.left} />
             )}
             {after.right && (
@@ -255,7 +228,7 @@ export function Book({
           />
         </div>
 
-        <div ref={bar} className={styles.bar}>
+        <div className={styles.bar}>
           <p className={styles.label} aria-live="polite">
             <span aria-hidden={face.name ? "true" : undefined}>{face.label}</span>
             {face.name && (
