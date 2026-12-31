@@ -30,13 +30,29 @@
     --rest: 278px;
   }
 
-  /* 사이트 아래로 소개와 전문가, 디자인 이유 버튼까지 한 화면에 들어온다. */
-  .short {
-    --rest: 392px;
+  /* 1920x1080으로 띄운 사이트를 통째로 줄여 담는 16:9 상자 */
+  .screen {
+    container-type: inline-size;
+    width: 78%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .desktop {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+    /* 상자 너비 ÷ 1920px. 길이끼리 나눈 값을 숫자로 얻으려고 tan과 atan2를 쓴다. */
+    transform: scale(tan(atan2(100cqw, 1920px)));
+    transform-origin: 0 0;
   }
 }
 
 @media (max-width: 760px) {
+  .screen {
+    display: contents;
+  }
+
   .site {
     width: 100%;
     height: 60vh;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
+import type { Layer } from "@/components/work/BookSide";
 import main from "@/components/work/main.module.css";
 import { Notes, Spec } from "@/components/work/Notes";
 import { type Reason, Reasons } from "@/components/work/Reasons";
@@ -10,34 +11,113 @@ import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
 import styles from "./page.module.css";
 
-/* 01과 09는 앞뒤 표지, 나머지는 펼친 면이다. */
-const HEUN: Face[] = Array.from({ length: 9 }, (_, i) => {
-  const page = i + 1;
-  const cover = page === 1 ? "앞표지" : page === 9 ? "뒤표지" : null;
-  const label = `${page} / 9`;
+/** 그림 한 장으로 된 펼친 면을 왼쪽과 오른쪽 절반으로 나눈다. */
+function halvesOf(picture: { src: string; width: number; height: number; alt: string }) {
   return {
-    page,
-    label,
-    sheets: [
-      {
-        src: `/works/heun/0${page}.jpg`,
-        width: cover ? 1000 : 2000,
-        height: cover ? 1414 : 1415,
-        alt: `흔 ${cover ?? `펼친 면 ${label}`}`,
-      },
-    ],
+    left: [{ ...picture, half: "left" }] satisfies Layer[],
+    right: [{ ...picture, half: "right", alt: "" }] satisfies Layer[],
   };
+}
+
+const heunCover = (side: "front" | "back", alt: string): Layer => ({
+  src: `/works/heun/cover-${side}.jpg`,
+  width: 1400,
+  height: 1980,
+  alt,
 });
 
+const heunTracing = (side: "front" | "back", tracing: "closed" | "open"): Layer => ({
+  src: `/works/heun/tracing-${side}.png`,
+  width: 1400,
+  height: 1980,
+  alt: "",
+  tracing,
+});
+
+/* 앞뒤 표지는 트레싱지를 덮은 면과 펼친 면으로 두 번씩 나온다.
+   좁은 화면에서는 펼친 트레싱지를 놓을 자리가 없어 표지만 보여준다. */
+function heunFaces(narrow: boolean): Face[] {
+  return [
+    {
+      page: 1,
+      label: "1 / 9",
+      name: "트레싱지를 덮은 앞표지",
+      right: [heunCover("front", "흔, 트레싱지를 덮은 앞표지"), heunTracing("front", "closed")],
+      leaf: {
+        front: [heunTracing("front", "closed")],
+        back: [heunTracing("front", "open")],
+        fade: narrow ? "after" : undefined,
+      },
+    },
+    {
+      page: 2,
+      label: "1 / 9",
+      name: "트레싱지를 펼친 앞표지",
+      left: narrow ? undefined : [heunTracing("front", "open")],
+      right: [heunCover("front", "흔, 트레싱지를 펼친 앞표지")],
+    },
+    ...Array.from({ length: 7 }, (_, i) => {
+      const label = `${i + 2} / 9`;
+      return {
+        page: i + 3,
+        label,
+        ...halvesOf({
+          src: `/works/heun/0${i + 2}.jpg`,
+          width: 2000,
+          height: 1415,
+          alt: `흔 펼친 면 ${label}`,
+        }),
+      };
+    }),
+    {
+      page: 10,
+      label: "9 / 9",
+      name: "트레싱지를 펼친 뒤표지",
+      left: [heunCover("back", "흔, 트레싱지를 펼친 뒤표지")],
+      right: narrow ? undefined : [heunTracing("back", "open")],
+      leaf: {
+        front: [heunTracing("back", "open")],
+        back: [heunTracing("back", "closed")],
+        fade: narrow ? "before" : undefined,
+      },
+    },
+    {
+      page: 11,
+      label: "9 / 9",
+      name: "트레싱지를 덮은 뒤표지",
+      left: [heunCover("back", "흔, 트레싱지를 덮은 뒤표지"), heunTracing("back", "closed")],
+    },
+  ];
+}
+
+const HEUN = heunFaces(false);
+const HEUN_NARROW = heunFaces(true);
+
 const SIREO: Face[] = [
-  { width: 1000, alt: "싫어 표지" },
-  { width: 1000, alt: "싫어 1장 결핍의 첫 쪽" },
-  { width: 2000, alt: "싫어 펼친 면, 몰리의 뜻과 유래와 사유" },
-].map(({ width, alt }, i, faces) => ({
-  page: i + 1,
-  label: `${i + 1} / ${faces.length}`,
-  sheets: [{ src: `/works/sireo/0${i + 1}.jpg`, width, height: 1579, alt }],
-}));
+  {
+    page: 1,
+    label: "1 / 3",
+    right: [{ src: "/works/sireo/01.jpg", width: 1000, height: 1579, alt: "싫어 표지" }],
+  },
+  {
+    page: 2,
+    label: "2 / 3",
+    left: ["paper"],
+    right: [
+      { src: "/works/sireo/02.jpg", width: 1000, height: 1579, alt: "싫어 1장 결핍의 첫 쪽" },
+    ],
+  },
+  {
+    page: 3,
+    label: "3 / 3",
+    ...halvesOf({
+      src: "/works/sireo/03.jpg",
+      width: 2000,
+      height: 1579,
+      alt: "싫어 펼친 면, 몰리의 뜻과 유래와 사유",
+    }),
+  },
+];
 
 const PHI_SUMMARY = [
   {
@@ -159,11 +239,13 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       return (
         <>
           <Stage href={work.href}>
-            <iframe
-              src={work.site}
-              title={work.title}
-              className={`${styles.site} ${styles.short}`}
-            />
+            <div className={styles.screen}>
+              <iframe
+                src={work.site}
+                title={work.title}
+                className={`${styles.site} ${styles.desktop}`}
+              />
+            </div>
           </Stage>
           <Notes work={work}>
             {PHI_SUMMARY.map(({ name, text }) => (
@@ -178,7 +260,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "heun":
       return (
         <>
-          <Book href={work.href} faces={HEUN} />
+          <Book href={work.href} faces={HEUN} narrowFaces={HEUN_NARROW} ratio={2000 / 1415} />
           <Notes work={work}>
             <p>
               {"'A Thing I Love'. 좋아하는 문화 하나를 처음 접하는 사람에게 소개하는 매거진을 만드는 과제. "}
@@ -199,7 +281,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "sireo":
       return (
         <>
-          <Book href={work.href} faces={SIREO} />
+          <Book href={work.href} faces={SIREO} ratio={2000 / 1579} />
           <Notes work={work}>
             <p>
               Art of Reading 수업에서 만든 어휘집으로 책의 구조를 잡고, 매주 바뀌는 글에 맞춰 조판을

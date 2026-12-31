@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
+import type { SideLayers } from "@/components/work/BookSide";
 import main from "@/components/work/main.module.css";
 import { Notes, Spec } from "@/components/work/Notes";
 import { WorkHeader } from "@/components/work/WorkHeader";
@@ -37,16 +38,24 @@ function facesOf(magazine: Magazine, perFace: 1 | 2): Face[] {
 
   const face = (pages: number[]): Face => {
     const cover = pages[0] === 1 ? "표지" : pages[0] === pageCount ? "뒤표지" : null;
-    return {
-      page: pages[0],
-      label: cover ?? `${pages.map((p) => magazineFolio(magazine, p)).join("–")} / ${total}`,
-      sheets: pages.map((p) => ({
+    const [first, second] = pages.map((p): SideLayers => [
+      {
         src: magazinePageSrc(magazine, p),
         width: magazine.pageWidth,
         height: magazine.pageHeight,
         alt: `${label} ${cover ?? `${magazineFolio(magazine, p)}쪽`}`,
         outlined: cover !== null && magazine.darkCover,
-      })),
+      },
+    ]);
+    return {
+      page: pages[0],
+      label: cover ?? `${pages.map((p) => magazineFolio(magazine, p)).join("–")} / ${total}`,
+      /* 앞표지는 오른쪽, 뒤표지는 왼쪽이다. 한 쪽씩 볼 때는 모두 오른쪽에 놓는다. */
+      ...(second
+        ? { left: first, right: second }
+        : perFace === 2 && pages[0] === pageCount
+          ? { left: first }
+          : { right: first }),
     };
   };
 
@@ -74,7 +83,9 @@ export default async function MagazinePage({
         <Book
           href={href}
           faces={facesOf(magazine, 2)}
+          ratio={(magazine.pageWidth * 2) / magazine.pageHeight}
           narrowFaces={facesOf(magazine, 1)}
+          narrowRatio={magazine.pageWidth / magazine.pageHeight}
           chapters={magazine.chapters.map((c) => ({
             ...c,
             folio: String(magazineFolio(magazine, c.page) ?? ""),
