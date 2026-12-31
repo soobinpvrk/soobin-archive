@@ -1,5 +1,5 @@
 /**
- * 메인 화면의 작업 목록. 작업(그림 칸)과 헤더의 text 목록(줄)이 모두 이 배열을 쓴다.
+ * 메인 화면의 작업 목록. 작업(그림 칸)과 헤더의 list 목록(줄)이 모두 이 배열을 쓴다.
  * 배열 순서가 화면 순서이다. Self-Introduction 작업은 맨 아래에 모으고,
  * 나머지는 최근 작업부터 놓는다.
  *
@@ -177,7 +177,7 @@ export const WORKS: Work[] = [
 export const COURSE_SHORT: Record<string, string> = {
   "Interviewing as Exploration": "IAE",
   "Visual Translation": "VT",
-  "Typography as Foundation": "TAF",
+  "Typography as Foundation": "TF",
   "Beautiful Interface": "BI",
   "Self-Introduction": "SI",
 };

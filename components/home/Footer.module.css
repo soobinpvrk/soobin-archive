@@ -39,7 +39,7 @@
   text-decoration: underline;
 }
 
-/* 헤더의 .psb, course, format, year, text 칸과 선을 맞춘다. */
+/* 헤더의 .psb, course, format, year, list 칸과 선을 맞춘다. */
 @media (min-width: 1100px) {
   .name {
     grid-column: span 2;

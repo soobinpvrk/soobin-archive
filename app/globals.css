@@ -30,7 +30,7 @@
   --text-note: 14px;
   --text-note-leading: 22px;
 
-  /* 헤더, 상세의 정보 줄, 펼친 선택지, text 목록의 줄, 메인의 작업 제목과 날짜. 761px부터 작아진다. */
+  /* 헤더, 상세의 정보 줄, 펼친 선택지, list 목록의 줄, 메인의 작업 제목과 날짜. 761px부터 작아진다. */
   --bar-height: 40px;
   --bar-text: 16px;
   --bar-leading: 24px;

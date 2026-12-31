@@ -115,7 +115,7 @@
   color: var(--color-invert-text);
 }
 
-.header .text {
+.header .toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -127,12 +127,8 @@
   height: var(--bar-icon);
 }
 
-.text svg {
-  transition: transform 0.25s ease;
-}
-
-.text[aria-expanded="true"] svg {
-  transform: rotate(180deg);
+.openName {
+  display: none;
 }
 
 /* 헤더 아래를 덮는 목록. 바깥 상자가 잘라내고 안쪽이 위에서 내려온다.
@@ -180,6 +176,14 @@
 }
 
 @media (min-width: 761px) {
+  .toggle[aria-expanded="true"] .closedName {
+    display: none;
+  }
+
+  .toggle[aria-expanded="true"] .openName {
+    display: inline;
+  }
+
   .header .option {
     padding-top: 3px;
     padding-bottom: 3px;
@@ -229,7 +233,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text svg,
   .list,
   .panel {
     transition: none;

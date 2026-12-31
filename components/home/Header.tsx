@@ -20,7 +20,7 @@ import styles from "./Header.module.css";
 import { Index } from "./Index";
 
 type Props = {
-  /** 고른 조건에 맞는 작업. text 목록에 나온다. */
+  /** 고른 조건에 맞는 작업. list 목록에 나온다. */
   works: Work[];
   filters: Filters;
   onPick: (key: FilterKey, value?: string) => void;
@@ -42,12 +42,12 @@ export function Header({
   const [openKey, setOpenKey] = useState<FilterKey | null>(null);
   /* 좁은 화면에서 menu를 눌러 네 칸을 펼쳤는지 */
   const [menuOpen, setMenuOpen] = useState(false);
-  /* text를 눌러 목록을 펼쳤는지 */
+  /* list를 눌러 목록을 펼쳤는지 */
   const [listOpen, setListOpen] = useState(false);
   const cells = useRef<Partial<Record<FilterKey, HTMLDivElement | null>>>({});
   const menuButton = useRef<HTMLButtonElement>(null);
   const controls = useRef<HTMLDivElement>(null);
-  const textButton = useRef<HTMLButtonElement>(null);
+  const listButton = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
 
   const nameButton = (key: FilterKey) =>
@@ -93,7 +93,7 @@ export function Header({
         nameButton(openKey)?.focus();
         setOpenKey(null);
       } else if (listOpen) {
-        textButton.current?.focus();
+        listButton.current?.focus();
         setListOpen(false);
       } else {
         menuButton.current?.focus();
@@ -229,16 +229,24 @@ export function Header({
             })}
           </div>
           <button
-            ref={textButton}
+            ref={listButton}
             type="button"
-            className={`${styles.cell} ${styles.text}`}
+            className={`${styles.cell} ${styles.toggle}`}
+            aria-label={listOpen ? "목록 닫기" : "목록 보기"}
             aria-expanded={listOpen}
             aria-controls="works-list"
             onClick={() => setListOpen(!listOpen)}
           >
-            text
+            {/* 넓은 화면에서는 열려 있는 동안 목록의 마지막 칸 이름이 된다. */}
+            <span className={styles.closedName}>list</span>
+            <span className={styles.openName}>expert</span>
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M1 3.5 L6 8.5 L11 3.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              <path
+                d={listOpen ? "M1 1 L11 11 M11 1 L1 11" : "M1 3.5 L6 8.5 L11 3.5"}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
             </svg>
           </button>
         </div>
