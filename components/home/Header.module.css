@@ -1,3 +1,14 @@
+/* 헤더와 상세 화면의 정보 줄이 함께 쓰는 6칸 */
+.bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  color: var(--color-invert-text);
+  font-size: var(--bar-text);
+  line-height: var(--bar-leading);
+}
+
 /* 배경이 없어 칸 사이 틈으로 아래의 작업이 비친다. 틈은 눌리지 않게 비워 둔다.
    globals.css에서 body가 스크롤 상자가 되어 sticky가 듣지 않으므로 fixed로 고정한다. */
 .header {
@@ -6,13 +17,6 @@
   right: 0;
   left: 0;
   z-index: 10;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  color: var(--color-invert-text);
-  font-size: var(--bar-text);
-  line-height: var(--bar-leading);
   pointer-events: none;
 }
 
@@ -22,7 +26,18 @@
   pointer-events: auto;
 }
 
-.header button {
+/* 정보 줄. 펼친 메뉴와 목록이 이 위를 덮는다. */
+.infoBar {
+  position: fixed;
+  top: calc(var(--bar-height) + 12px);
+  right: 0;
+  left: 0;
+  z-index: 9;
+  padding-top: 0;
+  background: var(--color-bg);
+}
+
+.bar button {
   border: 0;
   border-radius: 0;
   background: none;
@@ -32,7 +47,7 @@
   cursor: pointer;
 }
 
-.header button:focus-visible {
+.bar button:focus-visible {
   outline: 1px solid var(--color-invert-text);
   outline-offset: -4px;
 }
@@ -121,7 +136,7 @@
   justify-content: space-between;
 }
 
-.header svg {
+.bar svg {
   flex: none;
   width: auto;
   height: var(--bar-icon);
@@ -171,11 +186,11 @@
   height: calc(var(--bar-height) + 12px);
 }
 
-.spaceInfo {
-  height: calc(var(--bar-height) * 2 + 18px);
-}
-
 @media (min-width: 761px) {
+  .spaceInfo {
+    height: calc(var(--bar-height) * 2 + 18px);
+  }
+
   .toggle[aria-expanded="true"] .closedName {
     display: none;
   }
@@ -191,8 +206,20 @@
 }
 
 @media (max-width: 760px) {
-  .header {
+  .bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 첫 줄만 고정하고 정보 줄은 내용과 함께 올라간다. */
+  .infoBar {
+    position: relative;
+    top: auto;
+  }
+
+  /* 스크롤한 채 menu를 펼치면 브라우저가 스크롤을 맞춰 정보 줄이 메뉴에 덮인다.
+     그 보정을 꺼서 정보 줄도 메뉴만큼 아래로 밀리게 한다. */
+  body:has(.infoBar) {
+    overflow-anchor: none;
   }
 
   .home {
@@ -221,14 +248,6 @@
 
   .spaceOpen {
     height: calc(var(--bar-height) * 3 + 24px);
-  }
-
-  .spaceInfo {
-    height: calc(var(--bar-height) * 4 + 30px);
-  }
-
-  .spaceOpen.spaceInfo {
-    height: calc(var(--bar-height) * 6 + 42px);
   }
 }
 

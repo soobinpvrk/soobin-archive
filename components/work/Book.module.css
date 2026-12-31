@@ -205,9 +205,10 @@
     aspect-ratio: var(--ratio-narrow);
   }
 
-  /* 한 쪽씩 볼 때는 글을 읽을 수 있게 더 크게 놓는다. */
+  /* 한 쪽씩 볼 때는 한 쪽이 화면에 다 들어오는 만큼 크게 놓는다.
+     128px은 고정된 헤더 한 줄, 책 위의 여백, 쪽 번호 줄을 합친 높이다. */
   .single {
-    width: min(100%, calc(85vh * var(--ratio-narrow)));
+    width: min(100%, calc((100svh - 128px) * var(--ratio-narrow)));
   }
 
   .single .spread {

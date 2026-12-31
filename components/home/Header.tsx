@@ -26,7 +26,7 @@ type Props = {
   onPick: (key: FilterKey, value?: string) => void;
   onHome: () => void;
   homeLabel?: string;
-  /** 상세 화면에서 헤더 아래에 붙는 정보 줄 */
+  /** 상세 화면에서 헤더 아래에 붙는 정보 줄. 좁은 화면에서는 내용과 함께 올라간다. */
   info?: ReactNode;
 };
 
@@ -140,7 +140,7 @@ export function Header({
 
   return (
     <>
-      <header className={`${styles.header} ${info ? styles.solid : ""}`}>
+      <header className={`${styles.bar} ${styles.header} ${info ? styles.solid : ""}`}>
         <button
           type="button"
           className={`${styles.cell} ${styles.home}`}
@@ -251,8 +251,6 @@ export function Header({
           </button>
         </div>
 
-        {info}
-
         <div
           ref={list}
           id="works-list"
@@ -274,6 +272,7 @@ export function Header({
           info ? styles.spaceInfo : ""
         }`}
       />
+      {info && <div className={`${styles.bar} ${styles.infoBar}`}>{info}</div>}
     </>
   );
 }
