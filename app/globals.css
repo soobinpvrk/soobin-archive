@@ -1,7 +1,7 @@
 /*
  * 한글과 영문 모두 담소로 쓰고 굵기는 하나(400)다.
- * 크기는 세 개(--text-ui, --text-body, 푸터 글의 --text-note)이고, 푸터의 큰 이름만
- * 48px로 따로 둔다. 위계는 회색 단계와 여백으로 만든다. 다른 CSS는 아래 변수만 참조한다.
+ * 크기는 네 개(--text-ui, --text-body, 푸터 글의 --text-note, 헤더와 목록의 --bar-text)이고,
+ * 푸터의 큰 이름만 48px로 따로 둔다. 위계는 회색 단계와 여백으로 만든다. 다른 CSS는 아래 변수만 참조한다.
  *
  * ── 담소 웹 라이선스를 받으면 ──
  * 지금은 담소가 설치된 컴퓨터에서만 담소로, 나머지는 Pretendard로 보인다.
@@ -29,6 +29,13 @@
   /* 푸터의 소개 글과 연락처 */
   --text-note: 14px;
   --text-note-leading: 22px;
+
+  /* 헤더, 상세의 정보 줄, 펼친 선택지, text 목록의 줄. 761px부터 작아진다. */
+  --bar-height: 40px;
+  --bar-text: 16px;
+  --bar-leading: 24px;
+  --bar-pad: 12px;
+  --bar-icon: 12px;
 
   /* 여백 계산의 기준. 글자 크기와 따로 두어 글자를 바꿔도 간격은 그대로다. */
   --space-em: 16px;
@@ -86,6 +93,16 @@ body {
 @media (min-width: 480px) {
   :root {
     --space-em: 17px;
+  }
+}
+
+@media (min-width: 761px) {
+  :root {
+    --bar-height: 25px;
+    --bar-text: 12px;
+    --bar-leading: 18px;
+    --bar-pad: 8px;
+    --bar-icon: 10px;
   }
 }
 

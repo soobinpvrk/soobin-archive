@@ -9,14 +9,15 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: 6px;
-  font-size: var(--text-ui);
-  line-height: var(--text-ui-leading);
+  font-size: var(--bar-text);
+  line-height: var(--bar-leading);
   text-decoration: none;
 }
 
 .cell {
-  min-height: 40px;
-  padding: 8px 12px 7px;
+  --space: calc((var(--bar-height) - var(--bar-leading)) / 2);
+  min-height: var(--bar-height);
+  padding: var(--space) var(--bar-pad) calc(var(--space) - 1px);
   border-bottom: 1px solid var(--color-text);
   overflow-wrap: anywhere;
 }

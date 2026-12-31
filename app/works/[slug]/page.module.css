@@ -1,4 +1,6 @@
+/* --rest: 화면 높이에서 그림이나 사이트가 쓰지 않는 만큼 */
 .main {
+  --rest: 190px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,15 +12,15 @@
 
 .site {
   width: 78%;
-  height: calc(100vh - 220px);
-  height: calc(100dvh - 220px);
+  height: calc(100vh - var(--rest));
+  height: calc(100dvh - var(--rest));
   min-height: 320px;
   border: 0;
   background: var(--color-invert-bg);
 }
 
 .picture {
-  width: min(100%, calc((100vh - 220px) * 1.5));
+  width: min(100%, calc((100vh - var(--rest)) * 1.5));
   height: auto;
 }
 
@@ -48,6 +50,7 @@
 @media (max-width: 760px) {
   /* 헤더와 정보 줄을 뺀 나머지 화면의 가운데에 놓는다. */
   .main {
+    --rest: 220px;
     justify-content: center;
     min-height: calc(100vh - 190px);
     min-height: calc(100dvh - 190px);

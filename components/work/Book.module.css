@@ -2,7 +2,7 @@
 .book {
   position: relative;
   display: flex;
-  width: min(100%, calc(70vh * 2000 / 1415));
+  width: min(100%, calc((70vh + 30px) * 2000 / 1415));
   aspect-ratio: 2000 / 1415;
 }
 
@@ -38,4 +38,10 @@
 .count {
   margin: 0;
   color: var(--color-text-dim);
+}
+
+@media (max-width: 760px) {
+  .book {
+    width: min(100%, calc(70vh * 2000 / 1415));
+  }
 }

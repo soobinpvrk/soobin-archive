@@ -51,6 +51,16 @@ export const WORKS: Work[] = [
     },
   },
   {
+    title: "흔",
+    course: "Visual Translation",
+    format: "매거진",
+    with: ["심우진", "이주연", "서정민"],
+    date: "2026. 12.",
+    year: "2026",
+    href: "/works/heun",
+    thumb: { src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
+  },
+  {
     title: "Phi Programs 리뉴얼",
     course: "Beautiful Interface",
     format: "웹사이트",
@@ -66,16 +76,6 @@ export const WORKS: Work[] = [
       alt: "Phi Programs 리뉴얼 웹사이트의 첫 화면",
       wide: true,
     },
-  },
-  {
-    title: "흔",
-    course: "Visual Translation",
-    format: "매거진",
-    with: ["심우진", "이주연", "서정민"],
-    date: "2026. 12.",
-    year: "2026",
-    href: "/works/heun",
-    thumb: { src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
   },
   {
     title: "나를 움직일 방법",

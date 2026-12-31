@@ -11,8 +11,8 @@
   gap: 6px;
   padding: 6px;
   color: var(--color-invert-text);
-  font-size: var(--text-ui);
-  line-height: var(--text-ui-leading);
+  font-size: var(--bar-text);
+  line-height: var(--bar-leading);
   pointer-events: none;
 }
 
@@ -38,8 +38,8 @@
 }
 
 .header .cell {
-  height: 40px;
-  padding: 0 12px;
+  height: var(--bar-height);
+  padding: 0 var(--bar-pad);
   background: var(--color-text);
   pointer-events: auto;
 }
@@ -60,7 +60,7 @@
 .filter {
   position: relative;
   display: flex;
-  height: 40px;
+  height: var(--bar-height);
   background: var(--color-text);
   pointer-events: auto;
 }
@@ -68,8 +68,8 @@
 .header .name {
   flex: 1;
   min-width: 0;
-  height: 40px;
-  padding: 0 12px;
+  height: var(--bar-height);
+  padding: 0 var(--bar-pad);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -80,26 +80,26 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--bar-height);
+  height: var(--bar-height);
 }
 
 .options {
   position: absolute;
-  top: 40px;
+  top: var(--bar-height);
   right: 0;
   left: 0;
   z-index: 1;
-  max-height: calc(100vh - 52px);
-  max-height: calc(100dvh - 52px);
+  max-height: calc(100vh - var(--bar-height) - 12px);
+  max-height: calc(100dvh - var(--bar-height) - 12px);
   overflow-y: auto;
 }
 
 .header .option {
   display: block;
   width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: var(--bar-height);
+  padding: 8px var(--bar-pad);
   border-bottom: 1px solid var(--color-text);
   background: var(--color-menu);
   color: var(--color-text);
@@ -121,8 +121,13 @@
   justify-content: space-between;
 }
 
-.text svg {
+.header svg {
   flex: none;
+  width: auto;
+  height: var(--bar-icon);
+}
+
+.text svg {
   transition: transform 0.25s ease;
 }
 
@@ -133,7 +138,7 @@
 /* 헤더 아래를 덮는 목록. 바깥 상자가 잘라내고 안쪽이 위에서 내려온다.
    닫히면 visibility로 숨겨 Tab과 화면 읽기 프로그램이 들어가지 못한다. */
 .list {
-  --list-top: 52px;
+  --list-top: calc(var(--bar-height) + 12px);
   position: absolute;
   top: var(--list-top);
   right: 0;
@@ -167,11 +172,18 @@
 
 .space {
   flex: none;
-  height: 52px;
+  height: calc(var(--bar-height) + 12px);
 }
 
 .spaceInfo {
-  height: 98px;
+  height: calc(var(--bar-height) * 2 + 18px);
+}
+
+@media (min-width: 761px) {
+  .header .option {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -196,7 +208,7 @@
   }
 
   .listBelowMenu {
-    --list-top: 144px;
+    --list-top: calc(var(--bar-height) * 3 + 24px);
   }
 
   .options {
@@ -204,15 +216,15 @@
   }
 
   .spaceOpen {
-    height: 144px;
+    height: calc(var(--bar-height) * 3 + 24px);
   }
 
   .spaceInfo {
-    height: 190px;
+    height: calc(var(--bar-height) * 4 + 30px);
   }
 
   .spaceOpen.spaceInfo {
-    height: 282px;
+    height: calc(var(--bar-height) * 6 + 42px);
   }
 }
 

@@ -42,7 +42,7 @@ export function Book({ title, pages }: Props) {
                 src={page.src}
                 width={page.width}
                 height={page.height}
-                sizes="(max-width: 760px) 100vw, 99vh"
+                sizes="(max-width: 760px) 100vw, 104vh"
                 alt={`${title} ${name(i)}`}
                 className={`${styles.page} ${i === index ? "" : styles.waiting}`}
                 priority
