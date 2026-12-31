@@ -18,6 +18,22 @@
   text-decoration: none;
 }
 
+/* 설명 칸을 채우는 링크 */
+.cellLink {
+  position: relative;
+  display: block;
+  margin: -12px;
+  padding: 12px;
+  text-decoration: none;
+}
+
+.cellLink svg {
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+}
+
+.cellLink:hover,
 .siteLink:hover {
   background: none;
   color: var(--color-text);
@@ -68,6 +84,17 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (min-width: 761px) {
+  /* 사이트 아래로 소개 글과 전문가까지 한 화면에 들어온다. */
+  .short {
+    --rest: 290px;
+  }
+
+  p.intro {
+    grid-column: span 4;
+  }
 }
 
 @media (max-width: 760px) {

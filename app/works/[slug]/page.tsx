@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
 import { Credits } from "@/components/work/Credits";
 import main from "@/components/work/main.module.css";
-import { Notes, type Reason, Reasons } from "@/components/work/Notes";
+import { Notes } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
+import { type Reason, Reasons } from "@/components/work/Reasons";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
 import styles from "./page.module.css";
@@ -140,38 +141,32 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
       <main className={main.main}>
         <Content slug={slug} work={work} />
         <Credits work={work} />
+        {slug === "phi-programs" && <Reasons items={PHI_REASONS} />}
       </main>
     </>
   );
 }
 
 function Content({ slug, work }: { slug: string; work: Work }) {
-  const site = (
-    <>
-      <iframe src={work.site} title={work.title} className={styles.site} />
-      <a
-        href={work.site}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.siteLink}
-      >
-        사이트 전체로 보기
-        <OutIcon />
-        <span className={styles.notice}>새 탭에서 열림</span>
-      </a>
-    </>
-  );
-
   switch (slug) {
     case "phi-programs":
       return (
         <>
-          {site}
-          <Reasons items={PHI_REASONS}>
-            기존 페이지는 정보가 부족하지 않았다. 다만 흩어져 있어서, 방문자가 직접 기억하고 이어
-            붙여야 했다. 그래서 새로 꾸미기보다 함께 봐야 할 정보를 한자리에 모으고, 중요한
-            순서대로 다시 놓았다.
-          </Reasons>
+          <iframe
+            src={work.site}
+            title={work.title}
+            className={`${styles.site} ${styles.short}`}
+          />
+          <Notes>
+            <p className={styles.intro}>
+              기존 페이지는 정보가 부족하지 않았다. 다만 흩어져 있어서, 방문자가 직접 기억하고 이어
+              붙여야 했다. 그래서 새로 꾸미기보다 함께 봐야 할 정보를 한자리에 모으고, 중요한
+              순서대로 다시 놓았다.
+            </p>
+            <div>
+              <SiteLink work={work} className={styles.cellLink} />
+            </div>
+          </Notes>
         </>
       );
     case "heun":
@@ -284,6 +279,21 @@ function Content({ slug, work }: { slug: string; work: Work }) {
         </>
       );
     default:
-      return site;
+      return (
+        <>
+          <iframe src={work.site} title={work.title} className={styles.site} />
+          <SiteLink work={work} className={styles.siteLink} />
+        </>
+      );
   }
+}
+
+function SiteLink({ work, className }: { work: Work; className: string }) {
+  return (
+    <a href={work.site} target="_blank" rel="noopener noreferrer" className={className}>
+      사이트 전체로 보기
+      <OutIcon />
+      <span className={styles.notice}>새 탭에서 열림</span>
+    </a>
+  );
 }

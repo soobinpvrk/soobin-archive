@@ -16,69 +16,6 @@
   border-top: 1px solid var(--color-text);
 }
 
-.notes > .intro {
-  grid-column: span 4;
-}
-
-.notes > .reasons {
-  grid-column: 1 / -1;
-  margin-top: 20px;
-  padding: 0;
-  border: 0;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: 6px;
-}
-
-.row > * {
-  margin: 0;
-  padding: 12px;
-  border-top: 1px solid var(--color-text);
-}
-
-.row dt {
-  grid-column: span 2;
-}
-
-.row dd {
-  grid-column: span 4;
-  padding: 12px 0;
-}
-
-/* 선과 그림은 칸 끝까지 닿고 글만 640px에서 줄을 바꾼다. */
-.row dd p {
-  max-width: 664px;
-  margin: 0;
-  padding: 0 12px;
-}
-
-/* 오른쪽 4칸을 2칸씩 나눈다. */
-.pictures {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 6px;
-  padding: 12px 0;
-}
-
-.pictures figure {
-  margin: 0;
-}
-
-.pictures img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.pictures figcaption {
-  padding: 8px 12px 0;
-  color: var(--color-text-dim);
-}
-
 @media (max-width: 760px) {
   .notes {
     grid-template-columns: minmax(0, 1fr);
@@ -87,34 +24,5 @@
 
   .notes > * {
     grid-column: auto;
-  }
-
-  .notes > .intro,
-  .notes > .reasons {
-    grid-column: auto;
-  }
-
-  .notes > .reasons {
-    display: grid;
-    row-gap: 32px;
-    margin-top: 0;
-  }
-
-  .row {
-    display: block;
-  }
-
-  .row dt {
-    padding-bottom: 0;
-  }
-
-  .row dd {
-    padding-top: 4px;
-    border-top: 0;
-  }
-
-  .pictures {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 20px;
   }
 }

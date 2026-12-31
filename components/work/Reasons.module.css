@@ -1,0 +1,113 @@
+.reasons {
+  width: 100%;
+  margin: 20px 0 0;
+  font-size: var(--text-note);
+  line-height: var(--text-note-leading);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-top: 1px solid var(--color-text);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--color-text);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--color-hover);
+    color: var(--color-invert-text);
+  }
+}
+
+/* 접힌 내용은 visibility로 숨겨 키보드 초점과 화면 읽기에서도 뺀다. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.24s ease,
+    visibility 0s 0.24s;
+}
+
+.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.clip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 오른쪽 4칸 */
+.body {
+  grid-column: 3 / -1;
+  padding: 12px 0;
+}
+
+/* 그림은 칸 끝까지 닿고 글만 640px에서 줄을 바꾼다. */
+.body p {
+  max-width: 664px;
+  margin: 0;
+  padding: 0 12px;
+}
+
+/* 오른쪽 4칸을 2칸씩 나눈다. */
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.pictures figure {
+  margin: 0;
+}
+
+.pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pictures figcaption {
+  padding: 8px 12px 0;
+  color: var(--color-text-dim);
+}
+
+@media (max-width: 760px) {
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .pictures {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
