@@ -3,8 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
 import main from "@/components/work/main.module.css";
-import { Notes, Spec } from "@/components/work/Notes";
-import { OutIcon } from "@/components/work/OutIcon";
+import { Blank, Notes, Spec } from "@/components/work/Notes";
 import { type Reason, Reasons } from "@/components/work/Reasons";
 import { Stage } from "@/components/work/Stage";
 import { WorkHeader } from "@/components/work/WorkHeader";
@@ -39,17 +38,6 @@ const SIREO: Face[] = [
   label: `${i + 1} / ${faces.length}`,
   sheets: [{ src: `/works/sireo/0${i + 1}.jpg`, width, height: 1579, alt }],
 }));
-
-const DOOM6_LINKS = [
-  {
-    text: "Apple Music에서 듣기",
-    href: "https://music.apple.com/kr/playlist/doom6/pl.u-qxylKv5F27m22Vp",
-  },
-  {
-    text: "청음회에서 듣기 (세 번째 앨범)",
-    href: "https://pi-listening-room-oct26.ordinary-peo-4748.chatgpt.site/",
-  },
-];
 
 const PHI_SUMMARY = [
   {
@@ -234,28 +222,22 @@ function Content({ slug, work }: { slug: string; work: Work }) {
           </Stage>
           <Notes work={work}>
             <p>
-              들뜨고 싶지만 너무 들뜨고 싶지는 않은 주말 저녁을 위한 전자음악 컴필레이션 ‘Doom6’.
+              둠— 둠— 둠— 둠칫— 둠칫— 둠칫둠칫—
+              <br />
+              잘게 쪼개지는 비트 위에 삐끗삐끗 미묘하게 어긋나는 멜로디.
+              <br />
+              여름과 가을 사이 선선한 주말 저녁,
+              <br />
+              놀러 나가는 길에 가볍게 텐션을 끌어올리고 싶은
+              <br />
+              성수 힙쟁이를 위한 앨범.
             </p>
             <p>
               미니어처처럼 작은 인물들이 조금씩 다른 걸음으로 반복되고, 그 위로 원형 비트가 세로로
               떨어진다. 쿨그레이 톤 위에 좌우로 뒤집혀 이어지는 둥근 로고타입으로 가볍고 세련된
               반복과 변주를 완성했다.
             </p>
-            <ul className={styles.links}>
-              {DOOM6_LINKS.map(({ text, href }) => (
-                <li key={href}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {text.slice(0, text.lastIndexOf(" ") + 1)}
-                    {/* 화살표가 마지막 단어와 다른 줄로 갈라지지 않게 한다. */}
-                    <span className={styles.end}>
-                      {text.slice(text.lastIndexOf(" ") + 1)}
-                      <OutIcon />
-                    </span>
-                    <span className={styles.notice}>새 탭에서 열림</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <Blank />
           </Notes>
         </>
       );

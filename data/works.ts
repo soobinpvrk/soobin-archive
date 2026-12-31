@@ -5,6 +5,7 @@
  *
  * - href는 누르면 열리는 상세 화면이다. 매거진 두 권은 /extra/magazine, 나머지는 /works 아래에 있다.
  * - site가 있으면 상세 화면이 그 주소를 안에 띄운다.
+ * - link는 안에 띄우지 않고 제목 옆 ↗로만 여는 바깥 주소이다.
  * - with와 experts는 상세 화면의 설명 옆 칸에 적는다.
  * - date는 화면에 보이는 그대로 적고, year는 헤더의 year 조건에 쓴다.
  * - 완성하지 않은 작업은 넣지 않는다.
@@ -35,6 +36,8 @@ export type Work = {
   year: string;
   href: string;
   site?: string;
+  /** text는 화면 읽기 프로그램에 들리는 설명이다. */
+  link?: { href: string; text: string };
   thumb: WorkThumb;
 };
 
@@ -144,6 +147,10 @@ export const WORKS: Work[] = [
     date: "2026. 10.",
     year: "2026",
     href: "/works/doom6",
+    link: {
+      href: "https://music.apple.com/kr/playlist/doom6/pl.u-qxylKv5F27m22Vp",
+      text: "Apple Music에서 듣기",
+    },
     thumb: { src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버", size: 58 },
   },
   {

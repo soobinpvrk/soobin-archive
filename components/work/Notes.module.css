@@ -37,4 +37,8 @@
   .notes > * {
     grid-column: auto;
   }
+
+  .blank {
+    display: none;
+  }
 }

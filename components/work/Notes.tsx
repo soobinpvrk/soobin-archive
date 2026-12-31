@@ -35,3 +35,8 @@ export function Spec({ lines }: { lines: string[] }) {
     </p>
   );
 }
+
+/** 선만 남기는 빈칸. 좁은 화면에서는 없앤다. */
+export function Blank() {
+  return <div className={styles.blank} aria-hidden="true" />;
+}

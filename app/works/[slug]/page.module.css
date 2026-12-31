@@ -28,34 +28,6 @@
   height: auto;
 }
 
-.links {
-  list-style: none;
-}
-
-.links a {
-  position: relative;
-}
-
-.end {
-  white-space: nowrap;
-}
-
-.links svg {
-  width: 10px;
-  height: 10px;
-  margin-left: 6px;
-}
-
-/* 화면 읽기 프로그램에만 들린다. */
-.notice {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 @media (min-width: 761px) {
   /* 사이트 아래로 설명과 전문가까지 한 화면에 들어온다. */
   .medium {

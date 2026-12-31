@@ -18,6 +18,9 @@ export function WorkHeader({ href }: { href: string }) {
   if (!work) return null;
   const prev = prevWork(work);
   const next = nextWork(work);
+  /* 제목 옆 ↗가 여는 곳 */
+  const out = work.site ?? work.link?.href;
+  const outLabel = work.link ? `${work.title}, ${work.link.text}` : `${work.title} 사이트`;
 
   function openMain(picked: Filters) {
     kept.filters = picked;
@@ -47,13 +50,13 @@ export function WorkHeader({ href }: { href: string }) {
         <div className={styles.info} role="group" aria-label="작업 정보">
           <div className={`${styles.cell} ${styles.title}`}>
             <h1>{work.title}</h1>
-            {work.site && (
+            {out && (
               <a
-                href={work.site}
+                href={out}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.site}
-                aria-label={`${work.title} 사이트, 새 탭에서 열림`}
+                aria-label={`${outLabel}, 새 탭에서 열림`}
               >
                 <OutIcon />
               </a>
