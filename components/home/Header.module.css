@@ -111,7 +111,7 @@
 
 .header .option:hover,
 .header .option[aria-pressed="true"] {
-  background: var(--color-info);
+  background: var(--color-hover);
   color: var(--color-invert-text);
 }
 

@@ -20,8 +20,6 @@ export type Face = {
   sheets: Sheet[];
   /** 책 아래에 적는 쪽 번호 */
   label: string;
-  /** 책과 쪽 번호 사이의 한 줄 */
-  note?: string;
 };
 
 export type Chapter = { title: string; number: string; page: number; folio: string };
@@ -142,18 +140,6 @@ export function Book({ faces: wideFaces, narrowFaces, chapters }: Props) {
           onClick={() => setPage(nextPage)}
         />
       </div>
-
-      {face.note && (
-        <div className={styles.notes}>
-          <p aria-live="polite">{face.note}</p>
-          {/* 가장 긴 줄의 높이로 자리를 잡아 두어 아래 내용이 움직이지 않는다. */}
-          {faces.map(({ page: key, note }) => (
-            <p key={key} className={styles.waiting} aria-hidden="true">
-              {note}
-            </p>
-          ))}
-        </div>
-      )}
 
       <div className={styles.bar}>
         <p className={styles.label} aria-live="polite">

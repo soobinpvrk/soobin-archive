@@ -41,13 +41,13 @@
 
 @media (hover: hover) {
   .row:hover > .cell {
-    background: var(--color-info);
+    background: var(--color-hover);
     color: var(--color-invert-text);
   }
 }
 
 .row:focus-visible > .cell {
-  background: var(--color-info);
+  background: var(--color-hover);
   color: var(--color-invert-text);
 }
 

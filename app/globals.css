@@ -46,11 +46,12 @@
   --color-border: #2e2e2e;
   --color-invert-bg: #ffffff;
   --color-invert-text: #000000;
-  /* 작업 칸, 어두운 표지의 칸, 펼친 선택지, 상세 화면의 정보 줄과 호버 */
+  /* 작업 칸, 어두운 표지의 칸, 펼친 선택지, 상세 화면의 정보 줄, 줄과 선택지의 호버 */
   --color-tile: #141414;
   --color-tile-raised: #242424;
   --color-menu: #1f1f1f;
   --color-info: #b8b8b8;
+  --color-hover: #8f8f8f;
 
   --content-width: 680px;
   --gutter: 24px;

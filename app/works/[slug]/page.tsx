@@ -3,31 +3,20 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
 import main from "@/components/work/main.module.css";
-import { Notes } from "@/components/work/Notes";
+import { Notes, Reasons } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
 import styles from "./page.module.css";
 
 /* 01과 09는 앞뒤 표지, 나머지는 펼친 면이다. */
-const HEUN: Face[] = [
-  "10H에서 12B까지, 거의 보이지 않던 글자가 아래로 갈수록 진해진다.",
-  "흐린 연필 사진 위에 경도와 챕터 이름을 놓았다.",
-  "들키기 싫었다는 말이 흐려지고, 쪽 번호도 거의 보이지 않는다.",
-  "지우고 남은 지우개 똥에서 이야기가 시작된다.",
-  "종이에 번진 손날 자국. 여기부터 흐린 글자가 없다.",
-  "흐린 연필 두 자루가 펼침면 가운데를 가로지른다.",
-  "의무처럼 썼다는 말도 숨기지 않고 적는다.",
-  "지우기 위해서가 아니라, 남기기 위해서.",
-  "책을 뒤집으면 앞표지의 문장이 이어진다.",
-].map((note, i, notes) => {
+const HEUN: Face[] = Array.from({ length: 9 }, (_, i) => {
   const page = i + 1;
-  const cover = page === 1 ? "앞표지" : page === notes.length ? "뒤표지" : null;
-  const label = `${page} / ${notes.length}`;
+  const cover = page === 1 ? "앞표지" : page === 9 ? "뒤표지" : null;
+  const label = `${page} / 9`;
   return {
     page,
     label,
-    note,
     sheets: [
       {
         src: `/works/heun/0${page}.jpg`,
@@ -39,6 +28,16 @@ const HEUN: Face[] = [
   };
 });
 
+const SIREO: Face[] = [
+  { width: 1000, alt: "싫어 표지" },
+  { width: 1000, alt: "싫어 1장 결핍의 첫 쪽" },
+  { width: 2000, alt: "싫어 펼친 면, 몰리의 뜻과 유래와 사유" },
+].map(({ width, alt }, i, faces) => ({
+  page: i + 1,
+  label: `${i + 1} / ${faces.length}`,
+  sheets: [{ src: `/works/sireo/0${i + 1}.jpg`, width, height: 1579, alt }],
+}));
+
 const DOOM6_LINKS = [
   {
     text: "Apple Music에서 듣기",
@@ -47,6 +46,49 @@ const DOOM6_LINKS = [
   {
     text: "청음회에서 듣기 (세 번째 앨범)",
     href: "https://pi-listening-room-oct26.ordinary-peo-4748.chatgpt.site/",
+  },
+];
+
+const PHI_REASONS = [
+  {
+    name: "첫 화면",
+    reason:
+      "도구가 아니라 사고방식을 가르친다는 점이 이 학교를 고를 이유라서 제목으로 두었다. 다만 프로그램을 보러 온 사람이 헤매지 않게, 기간과 시수, 개강 같은 개요를 같은 화면에 놓았다.",
+  },
+  {
+    name: "지원 대상",
+    reason:
+      "따로 강조하던 지원 자격을 개요의 한 칸으로 옮겼다. 자격은 지원할 때 확인하는 조건이지, 학교를 이해하는 출발점은 아니다.",
+  },
+  {
+    name: "상단 메뉴",
+    reason:
+      "본문과 같은 흰색으로 두었다. 검은 바는 구분이 분명하지만 제목보다 먼저 보인다. 메뉴에서 검은색은 신청 버튼에만 썼다.",
+  },
+  {
+    name: "배경색",
+    reason:
+      "선만으로는 주제가 어디서 바뀌는지 알기 어렵다. 주제가 크게 바뀌는 곳에 옅은 회색 면을 깔아 구분하고, 흰 화면이 길게 이어지는 부담도 줄였다.",
+  },
+  {
+    name: "역량과 태도",
+    reason:
+      "역량은 무엇을 훈련하는지, 태도는 어떻게 배우는지를 말한다. 둘이 함께 '스스로 답을 찾는 사고방식'을 만들기 때문에, 위아래로 나누지 않고 나란히 두었다.",
+  },
+  {
+    name: "연간구조",
+    reason:
+      "글만으로는 각 시기의 길이가, 막대만으로는 그때 하는 일이 보이지 않는다. 길이와 순서는 막대로, 활동은 글로 나눠 1년을 그려볼 수 있게 했다.",
+  },
+  {
+    name: "방학과 캠프",
+    reason:
+      "따로 떨어져 있던 캠프를 연간구조 안에 넣었다. 언제 하는지를 알아야 무엇을 하는지도 이해된다.",
+  },
+  {
+    name: "수업과 전문가",
+    reason:
+      "무엇을 누구에게 배우는지는 함께 궁금한 정보다. 수업 이름 옆에 전문가와 설명을 붙여, 페이지를 오가지 않고 비교하게 했다.",
   },
 ];
 
@@ -81,9 +123,20 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 }
 
 function Content({ slug, work }: { slug: string; work: Work }) {
-  if (work.site) return <iframe src={work.site} title={work.title} className={styles.site} />;
+  const site = <iframe src={work.site} title={work.title} className={styles.site} />;
 
   switch (slug) {
+    case "phi-programs":
+      return (
+        <>
+          <div className={styles.described}>{site}</div>
+          <Reasons items={PHI_REASONS}>
+            기존 페이지는 정보가 부족하지 않았다. 다만 흩어져 있어서, 방문자가 직접 기억하고 이어
+            붙여야 했다. 그래서 새로 꾸미기보다 함께 봐야 할 정보를 한자리에 모으고, 중요한
+            순서대로 다시 놓았다.
+          </Reasons>
+        </>
+      );
     case "heun":
       return (
         <>
@@ -101,6 +154,28 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               A4 세로, 표지 포함 16페이지
               <br />
               실로 묶은 중철 제본
+            </p>
+          </Notes>
+        </>
+      );
+    case "sireo":
+      return (
+        <>
+          <Book faces={SIREO} />
+          <Notes>
+            <p>
+              싫어하는 사람이나 상황을 적고, 그에 맞는 단어를 직접 만든 어휘집. 싫은 것을 꺼내 놓되
+              감정적이지 않게, 담담한 말투로 풀이했다.
+            </p>
+            <p>
+              {"제목 아래에는 '사실 모르겠어'를 붙였다. "}
+              이런 걸 싫다고 해도 되는지, 나에게도 그런 면이 있지는 않은지 반신반의하는 마음을
+              화면의 반을 덮는 회색 면으로 나타냈다.
+            </p>
+            <p className={styles.spec}>
+              95×150mm
+              <br />
+              주머니에 넣고 다니며 읽는 크기
             </p>
           </Notes>
         </>
@@ -147,17 +222,19 @@ function Content({ slug, work }: { slug: string; work: Work }) {
           </Notes>
         </>
       );
-    default:
+    case "happy-phi-year":
       return (
         <Image
-          src={work.thumb.src}
-          alt={work.thumb.alt}
-          width={work.thumb.width}
-          height={work.thumb.height}
+          src="/works/happy-phi-year-set.jpg"
+          alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
+          width={3000}
+          height={2000}
           sizes="(max-width: 760px) 100vw, 120vh"
           className={styles.picture}
           priority
         />
       );
+    default:
+      return site;
   }
 }

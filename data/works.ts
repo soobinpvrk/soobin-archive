@@ -64,6 +64,22 @@ export const WORKS: Work[] = [
     thumb: { src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
   },
   {
+    title: "싫어",
+    course: "Typography as Foundation",
+    format: "어휘집",
+    with: [],
+    date: "2026. 12.",
+    year: "2026",
+    href: "/works/sireo",
+    thumb: {
+      src: "/works/sireo/01.jpg",
+      width: 1000,
+      height: 1579,
+      alt: "어휘집 싫어 표지",
+      size: 58,
+    },
+  },
+  {
     title: "Phi Programs 리뉴얼",
     course: "Beautiful Interface",
     format: "웹사이트",
@@ -144,6 +160,7 @@ export const WORKS: Work[] = [
 export const COURSE_SHORT: Record<string, string> = {
   "Interviewing as Exploration": "IAE",
   "Visual Translation": "VT",
+  "Typography as Foundation": "TAF",
   "Beautiful Interface": "BI",
   "Self-Introduction": "SI",
 };

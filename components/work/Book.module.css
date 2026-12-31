@@ -44,17 +44,6 @@
   outline-offset: -1px;
 }
 
-.notes {
-  display: grid;
-  padding: 0 12px;
-  text-align: center;
-}
-
-.notes p {
-  grid-area: 1 / 1;
-  margin: 0;
-}
-
 .bar {
   display: flex;
   align-items: center;
@@ -111,7 +100,7 @@
 
 @media (hover: hover) {
   .chapter:hover {
-    background: var(--color-info);
+    background: var(--color-hover);
     color: var(--color-invert-text);
   }
 }
