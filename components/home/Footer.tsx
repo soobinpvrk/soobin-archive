@@ -1,4 +1,3 @@
-import { OutIcon } from "@/components/work/OutIcon";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -18,22 +17,21 @@ export function Footer() {
         architecture and worked in editorial and UX/UI design. Not sure yet what she will become,
         she leaves what she makes here for now.
       </p>
-      {/* 다른 곳에 실린 인터뷰 */}
-      <div className={styles.interview}>
-        <p>interview</p>
-        <p>
+      {/* 바깥 링크. 한 줄씩 더한다. */}
+      <ul className={styles.links}>
+        <li>
           <a
             href="https://www.phi.design/news/interview-subin"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={'"디자인 천재 돼서 나올게!" 인터뷰, 새 탭에서 열림'}
+            aria-label="interview, Phi Institute of Design의 박수빈 인터뷰, 새 탭에서 열림"
           >
-            {'"디자인 천재 돼서 나올게!"'}
-            <OutIcon />
+            interview
           </a>
-        </p>
-        <p>Phi Institute of Design, 2026. 11.</p>
-      </div>
+        </li>
+      </ul>
+      <div className={styles.blank} aria-hidden="true" />
+      <div className={styles.blank} aria-hidden="true" />
     </footer>
   );
 }
