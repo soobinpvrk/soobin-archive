@@ -144,8 +144,8 @@ export const WORKS: Work[] = [
     with: [],
     date: "2026",
     year: "2026",
-    href: "/works/subine",
-    site: "https://subine.vercel.app/",
+    href: "/works/soobinne",
+    site: "https://soobinne.vercel.app/",
     thumb: {
       src: "/works/subine.jpg",
       width: 1280,
