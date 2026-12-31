@@ -1,0 +1,19 @@
+/* 한 줄 높이만 보이는 상자다. 전체 이름이 들어가면 약자는 너비 0으로 눌리고,
+   넘치면 전체 이름이 가려진 둘째 줄로 밀려나 약자가 첫 줄을 차지한다. */
+.course {
+  display: flex;
+  flex-wrap: wrap;
+  height: var(--bar-leading);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.short {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.full {
+  flex: 99999 0 auto;
+}

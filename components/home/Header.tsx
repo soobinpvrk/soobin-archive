@@ -15,6 +15,7 @@ import {
   filterOptions,
   type Work,
 } from "@/data/works";
+import { CourseName } from "./CourseName";
 import styles from "./Header.module.css";
 import { Index } from "./Index";
 
@@ -194,7 +195,7 @@ export function Header({
                     aria-label={picked ? `${key}: ${picked}` : undefined}
                     onClick={() => setOpenKey(isOpen ? null : key)}
                   >
-                    {picked ?? key}
+                    {key === "course" && picked ? <CourseName>{picked}</CourseName> : (picked ?? key)}
                   </button>
                   {picked && (
                     <button

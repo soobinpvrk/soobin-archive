@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Work } from "@/data/works";
+import { CourseName } from "./CourseName";
 import styles from "./Index.module.css";
 
 /** 같은 course끼리 붙인다. course도, 그 안의 작업도 받은 순서를 지킨다. */
@@ -22,7 +23,7 @@ export function Index({ works }: { works: Work[] }) {
               <span
                 className={`${styles.cell} ${styles.wide} ${repeated ? styles.repeated : ""}`}
               >
-                {work.course}
+                <CourseName>{work.course}</CourseName>
               </span>
               <span className={styles.cell}>{work.format}</span>
               <span className={`${styles.cell} ${styles.date}`}>{work.date}</span>

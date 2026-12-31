@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MagazineViewer } from "@/components/MagazineViewer";
+import { Book, type Face } from "@/components/work/Book";
+import main from "@/components/work/main.module.css";
 import { WorkHeader } from "@/components/work/WorkHeader";
-import { MAGAZINES, getMagazine } from "@/data/magazine";
+import {
+  type Magazine,
+  MAGAZINES,
+  getMagazine,
+  magazineFolio,
+  magazinePageSrc,
+} from "@/data/magazine";
 import { getWork } from "@/data/works";
-import styles from "./page.module.css";
 
 /* 매거진 두 권의 상세 화면. 한 권에 한 주소(/extra/magazine/<slug>). */
 export function generateStaticParams() {
@@ -19,8 +25,36 @@ export async function generateMetadata({
   if (!magazine) return {};
   return {
     title: `${magazine.label} — .psb`,
-    description: `${magazine.title} — ${magazine.subtitle}. 3D로 넘겨 보는 인터뷰 매거진.`,
+    description: `${magazine.title} — ${magazine.subtitle}. 넘겨 보는 인터뷰 매거진.`,
   };
+}
+
+/** 표지는 한 장, 본문은 perFace쪽씩 묶는다. */
+function facesOf(magazine: Magazine, perFace: 1 | 2): Face[] {
+  const { pageCount, label } = magazine;
+  const total = magazineFolio(magazine, pageCount - 1);
+
+  const face = (pages: number[]): Face => {
+    const cover = pages[0] === 1 ? "표지" : pages[0] === pageCount ? "뒤표지" : null;
+    return {
+      page: pages[0],
+      label: cover ?? `${pages.map((p) => magazineFolio(magazine, p)).join("–")} / ${total}`,
+      sheets: pages.map((p) => ({
+        src: magazinePageSrc(magazine, p),
+        width: magazine.pageWidth,
+        height: magazine.pageHeight,
+        alt: `${label} ${cover ?? `${magazineFolio(magazine, p)}쪽`}`,
+        outlined: cover !== null && magazine.darkCover,
+      })),
+    };
+  };
+
+  const faces = [face([1])];
+  for (let p = 2; p < pageCount; p += perFace) {
+    faces.push(face(perFace === 2 ? [p, p + 1] : [p]));
+  }
+  faces.push(face([pageCount]));
+  return faces;
 }
 
 export default async function MagazinePage({
@@ -32,12 +66,18 @@ export default async function MagazinePage({
   if (!magazine || !getWork(href)) notFound();
 
   return (
-    <div className={styles.screen}>
+    <>
       <WorkHeader href={href} />
-      <main className={styles.page}>
-        {/* 권이 바뀌면 3D 장면을 새로 만든다 */}
-        <MagazineViewer key={magazine.slug} magazine={magazine} />
+      <main className={main.main}>
+        <Book
+          faces={facesOf(magazine, 2)}
+          narrowFaces={facesOf(magazine, 1)}
+          chapters={magazine.chapters.map((c) => ({
+            ...c,
+            folio: String(magazineFolio(magazine, c.page) ?? ""),
+          }))}
+        />
       </main>
-    </div>
+    </>
   );
 }

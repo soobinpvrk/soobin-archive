@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { CourseName } from "@/components/home/CourseName";
 import { Header } from "@/components/home/Header";
 import { kept } from "@/components/home/view";
 import { type FilterKey, type Filters, filterWorks, getWork, neighbors } from "@/data/works";
+import { OutIcon } from "./OutIcon";
 import styles from "./WorkHeader.module.css";
 
 /** 상세 화면의 헤더. 메인과 같은 헤더에 작업의 정보 줄을 붙인다. */
@@ -52,9 +54,7 @@ export function WorkHeader({ href }: { href: string }) {
                 className={styles.site}
                 aria-label={`${work.title} 사이트, 새 탭에서 열림`}
               >
-                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M0.8 11.2 L11.2 0.8 M2.4 0.8 H11.2 V9.6" />
-                </svg>
+                <OutIcon />
               </a>
             )}
           </div>
@@ -64,7 +64,7 @@ export function WorkHeader({ href }: { href: string }) {
             aria-label={`${work.course} 작업만 보기`}
             onClick={() => openMain({ course: work.course })}
           >
-            {work.course}
+            <CourseName>{work.course}</CourseName>
           </button>
           <button
             type="button"

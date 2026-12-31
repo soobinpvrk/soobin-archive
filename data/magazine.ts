@@ -1,6 +1,6 @@
 /* 번외 — 매거진 두 권. 인쇄용 PDF(재단 115 × 183 mm)를 낱장으로 잘라
    public/magazine/<slug>/p01.webp … 로 둔다. 두 권 모두 p01이 앞표지,
-   마지막 장이 3D 책을 닫았을 때 보이는 뒤표지다.
+   마지막 장이 뒤표지다.
    - 인터뷰어 수빈(interviewer): 52쪽. p02~p51 본문, p52 검은 뒤표지
    - 인터뷰이 수빈(interviewee): 56쪽. p02~p55 본문, p56 흰 뒤표지 */
 
@@ -19,7 +19,7 @@ export type Magazine = {
   title: string;
   subtitle: string;
   pageCount: number;
-  /** 낱장 이미지 픽셀 크기. 3D 페이지 비율을 여기서 정한다. */
+  /** 낱장 이미지 픽셀 크기 */
   pageWidth: number;
   pageHeight: number;
   /** 이미지가 있는 public 경로. 끝에 슬래시를 붙이지 않는다. */
@@ -27,6 +27,8 @@ export type Magazine = {
   /** 인쇄본에 찍힌 쪽 번호 = 이미지 순서 + folioOffset */
   folioOffset: number;
   chapters: MagazineChapter[];
+  /** 표지가 검어서 검은 배경과 구분할 테두리가 필요한지 */
+  darkCover?: boolean;
 };
 
 export const INTERVIEWER: Magazine = {
@@ -39,6 +41,7 @@ export const INTERVIEWER: Magazine = {
   pageHeight: 1585,
   pagesPath: "/magazine/interviewer",
   folioOffset: 1,
+  darkCover: true,
   chapters: [
     { number: "", title: "표지", page: 1 },
     { number: "", title: "들어가며", page: 2 },

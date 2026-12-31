@@ -2,16 +2,25 @@
 .book {
   position: relative;
   display: flex;
-  width: min(100%, calc((70vh + 30px) * 2000 / 1415));
-  aspect-ratio: 2000 / 1415;
+  width: min(100%, calc((70vh + 30px) * var(--ratio)));
+  aspect-ratio: var(--ratio);
 }
 
-.page {
+.face {
   position: absolute;
   inset: 0;
-  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.face img {
+  display: block;
+  width: auto;
   height: 100%;
-  object-fit: contain;
+}
+
+.face .outlined {
+  border: 1px solid var(--color-border);
 }
 
 .waiting {
@@ -35,13 +44,86 @@
   outline-offset: -1px;
 }
 
-.count {
+.notes {
+  display: grid;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.notes p {
+  grid-area: 1 / 1;
   margin: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
   color: var(--color-text-dim);
+}
+
+.label {
+  margin: 0;
+}
+
+.tocButton {
+  margin: -8px -12px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tocButton:focus-visible,
+.chapter:focus-visible {
+  outline: 1px solid var(--color-text-dim);
+  outline-offset: -1px;
+}
+
+.toc {
+  width: min(100%, 560px);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-text);
+  list-style: none;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapter[aria-current] {
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .chapter:hover {
+    background: var(--color-info);
+    color: var(--color-invert-text);
+  }
 }
 
 @media (max-width: 760px) {
   .book {
-    width: min(100%, calc(70vh * 2000 / 1415));
+    width: min(100%, calc(70vh * var(--ratio-narrow)));
+    aspect-ratio: var(--ratio-narrow);
+  }
+
+  /* 한 쪽씩 볼 때는 글을 읽을 수 있게 더 크게 놓는다. */
+  .single {
+    width: min(100%, calc(85vh * var(--ratio-narrow)));
   }
 }

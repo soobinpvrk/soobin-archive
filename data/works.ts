@@ -19,6 +19,8 @@ export type WorkThumb = {
   raised?: boolean;
   /** 높이 대신 칸 너비에 맞추는 가로로 긴 그림 */
   wide?: boolean;
+  /** 칸에서 차지하는 크기(%). wide는 칸 너비, 나머지는 칸 높이 기준이다. 없으면 88, 82 */
+  size?: number;
 };
 
 export type Work = {
@@ -48,6 +50,7 @@ export const WORKS: Work[] = [
       height: 1000,
       alt: "양의 눈과 곱슬거리는 털 위에 황금비 나선을 그린 연하장, Happy Phi Year",
       wide: true,
+      size: 58,
     },
   },
   {
@@ -116,7 +119,7 @@ export const WORKS: Work[] = [
     date: "2026. 10.",
     year: "2026",
     href: "/works/doom6",
-    thumb: { src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버" },
+    thumb: { src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버", size: 58 },
   },
   {
     title: "수빈이네",
@@ -136,6 +139,14 @@ export const WORKS: Work[] = [
     },
   },
 ];
+
+/** 칸이 좁을 때 보이는 course 약자 */
+export const COURSE_SHORT: Record<string, string> = {
+  "Interviewing as Exploration": "IAE",
+  "Visual Translation": "VT",
+  "Beautiful Interface": "BI",
+  "Self-Introduction": "SI",
+};
 
 /* ── 헤더의 조건 ── */
 
