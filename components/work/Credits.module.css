@@ -1,14 +1,8 @@
-.credits {
-  padding: 0 12px;
+/* with와 experts 사이는 한 줄 띄운다. */
+.credits > * + * {
+  margin-top: var(--text-note-leading);
+}
+
+.credits dt {
   color: var(--color-text-dim);
-  text-align: center;
-}
-
-.credits p {
-  margin: 0;
-}
-
-/* 이름과 괄호가 다른 줄로 갈라지지 않게 한다. */
-.credits span {
-  white-space: nowrap;
 }

@@ -18,8 +18,6 @@ type Side = "prev" | "next";
 type Props = {
   /** 이 작업의 주소 */
   href: string;
-  /** 바로 아래에 설명 칸이 오는지 */
-  toNotes?: boolean;
   /** 책의 쪽을 넘긴다. 넘길 쪽이 없는 끝에서는 비워 두면 옆 작업으로 간다. */
   onPrev?: () => void;
   onNext?: () => void;
@@ -45,7 +43,7 @@ function sideAt(stage: Element, target: Element | null, x: number): Side | null 
 }
 
 /** 그림이 놓이는 구역. 왼쪽 절반은 이전, 오른쪽 절반은 다음이다. */
-export function Stage({ href, toNotes, onPrev, onNext, children }: Props) {
+export function Stage({ href, onPrev, onNext, children }: Props) {
   const router = useRouter();
   const stage = useRef<HTMLDivElement>(null);
   const arrow = useRef<SVGSVGElement>(null);
@@ -123,7 +121,7 @@ export function Stage({ href, toNotes, onPrev, onNext, children }: Props) {
     <>
       <div
         ref={stage}
-        className={`${styles.stage} ${toNotes ? styles.toNotes : ""} ${side ? styles.pointing : ""}`}
+        className={`${styles.stage} ${side ? styles.pointing : ""}`}
         onPointerOver={onPointer}
         onPointerMove={onPointer}
         onPointerLeave={onPointerLeave}

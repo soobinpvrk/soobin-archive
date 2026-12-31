@@ -28,16 +28,16 @@
   height: auto;
 }
 
-.spec {
-  color: var(--color-text-dim);
-}
-
 .links {
   list-style: none;
 }
 
 .links a {
   position: relative;
+}
+
+.end {
+  white-space: nowrap;
 }
 
 .links svg {
@@ -57,6 +57,11 @@
 }
 
 @media (min-width: 761px) {
+  /* 사이트 아래로 설명과 전문가까지 한 화면에 들어온다. */
+  .medium {
+    --rest: 278px;
+  }
+
   /* 사이트 아래로 소개와 전문가, 디자인 이유 버튼까지 한 화면에 들어온다. */
   .short {
     --rest: 370px;

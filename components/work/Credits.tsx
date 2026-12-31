@@ -1,25 +1,24 @@
-import { Fragment } from "react";
 import type { Work } from "@/data/works";
 import styles from "./Credits.module.css";
 
-/** 작업 아래에 적는 함께 만든 사람과 전문가 */
+/** 설명 칸들의 끝에 적는 함께 만든 사람과 전문가. 한 줄에 한 명씩이다. */
 export function Credits({ work }: { work: Work }) {
   const experts = work.experts ?? [];
-  if (work.with.length === 0 && experts.length === 0) return null;
+  const groups = [
+    { label: "with", names: work.with },
+    { label: experts.length === 1 ? "expert" : "experts", names: experts },
+  ].filter(({ names }) => names.length > 0);
+  if (groups.length === 0) return null;
   return (
-    <div className={styles.credits}>
-      {work.with.length > 0 && <p>with {work.with.join(", ")}</p>}
-      {experts.length > 0 && (
-        <p>
-          {experts.length === 1 ? "expert" : "experts"}{" "}
-          {experts.map(({ name, role }, i) => (
-            <Fragment key={name}>
-              {i > 0 && ", "}
-              <span>{role ? `${name}(${role})` : name}</span>
-            </Fragment>
+    <dl className={styles.credits}>
+      {groups.map(({ label, names }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          {names.map((name) => (
+            <dd key={name}>{name}</dd>
           ))}
-        </p>
-      )}
-    </div>
+        </div>
+      ))}
+    </dl>
   );
 }

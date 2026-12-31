@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
-import { Credits } from "@/components/work/Credits";
 import main from "@/components/work/main.module.css";
-import { Notes } from "@/components/work/Notes";
+import { Notes, Spec } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
 import { type Reason, Reasons } from "@/components/work/Reasons";
 import { Stage } from "@/components/work/Stage";
@@ -156,7 +155,6 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
       <WorkHeader href={work.href} />
       <main className={main.main}>
         <Content slug={slug} work={work} />
-        <Credits work={work} />
         {slug === "phi-programs" && <Reasons title="디자인 이유 여덟 가지" items={PHI_REASONS} />}
       </main>
     </>
@@ -168,14 +166,14 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "phi-programs":
       return (
         <>
-          <Stage href={work.href} toNotes>
+          <Stage href={work.href}>
             <iframe
               src={work.site}
               title={work.title}
               className={`${styles.site} ${styles.short}`}
             />
           </Stage>
-          <Notes>
+          <Notes work={work} short="first">
             {PHI_SUMMARY.map(({ name, text }) => (
               <div key={name} className={styles.summary}>
                 <h2>{name}</h2>
@@ -188,8 +186,8 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "heun":
       return (
         <>
-          <Book href={work.href} faces={HEUN} toNotes />
-          <Notes>
+          <Book href={work.href} faces={HEUN} />
+          <Notes work={work}>
             <p>
               지울 수 있어서 좋았던 연필을, 정말 좋아했을까. 지우던 나에서 남기는 나로 바뀌어 온
               과정을 연필의 농도로 기록했다.
@@ -198,19 +196,15 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               흔적의 흔, 흔하디흔하다의 흔, 마흔과 아흔에서 열을 뜻하는 흔. 한 가지 뜻으로 묶이지
               않도록 한자로 쓰지 않았다.
             </p>
-            <p className={styles.spec}>
-              A4 세로, 표지 포함 16페이지
-              <br />
-              실로 묶은 중철 제본
-            </p>
+            <Spec lines={["A4 세로, 표지 포함 16페이지", "실로 묶은 중철 제본"]} />
           </Notes>
         </>
       );
     case "sireo":
       return (
         <>
-          <Book href={work.href} faces={SIREO} toNotes />
-          <Notes>
+          <Book href={work.href} faces={SIREO} />
+          <Notes work={work}>
             <p>
               싫어하는 사람이나 상황을 적고, 그에 맞는 단어를 직접 만든 어휘집. 싫은 것을 꺼내 놓되
               감정적이지 않게, 담담한 말투로 풀이했다.
@@ -220,18 +214,14 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               이런 걸 싫다고 해도 되나. 진짜 싫어하는 게 맞나. 나도 이런 면이 있지 않을까.
               반신반의하는 마음이라 표지도 반만 칠했다.
             </p>
-            <p className={styles.spec}>
-              95×150mm
-              <br />
-              주머니에 쏙 들어가는 크기
-            </p>
+            <Spec lines={["95×150mm", "주머니에 쏙 들어가는 크기"]} />
           </Notes>
         </>
       );
     case "doom6":
       return (
         <>
-          <Stage href={work.href} toNotes>
+          <Stage href={work.href}>
             <Image
               src={work.thumb.src}
               alt={work.thumb.alt}
@@ -242,7 +232,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               priority
             />
           </Stage>
-          <Notes>
+          <Notes work={work}>
             <p>
               들뜨고 싶지만 너무 들뜨고 싶지는 않은 주말 저녁을 위한 전자음악 컴필레이션 ‘Doom6’.
             </p>
@@ -255,8 +245,12 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               {DOOM6_LINKS.map(({ text, href }) => (
                 <li key={href}>
                   <a href={href} target="_blank" rel="noopener noreferrer">
-                    {text}
-                    <OutIcon />
+                    {text.slice(0, text.lastIndexOf(" ") + 1)}
+                    {/* 화살표가 마지막 단어와 다른 줄로 갈라지지 않게 한다. */}
+                    <span className={styles.end}>
+                      {text.slice(text.lastIndexOf(" ") + 1)}
+                      <OutIcon />
+                    </span>
                     <span className={styles.notice}>새 탭에서 열림</span>
                   </a>
                 </li>
@@ -268,7 +262,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "happy-phi-year":
       return (
         <>
-          <Stage href={work.href} toNotes>
+          <Stage href={work.href}>
             <Image
               src="/works/happy-phi-year-set.jpg"
               alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
@@ -279,7 +273,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               priority
             />
           </Stage>
-          <Notes>
+          <Notes work={work}>
             <p>붉은 양의 해, 2027년 정미년을 맞아 만든 연하장.</p>
             <p>
               양의 곱슬거리는 털 위에 황금비 나선을 겹쳤다. 제목의 Phi는 황금비를 나타내는 기호
@@ -291,11 +285,25 @@ function Content({ slug, work }: { slug: string; work: Work }) {
           </Notes>
         </>
       );
-    default:
+    case "soobinne":
       return (
-        <Stage href={work.href}>
-          <iframe src={work.site} title={work.title} className={styles.site} />
-        </Stage>
+        <>
+          <Stage href={work.href}>
+            <iframe
+              src={work.site}
+              title={work.title}
+              className={`${styles.site} ${styles.medium}`}
+            />
+          </Stage>
+          <Notes work={work}>
+            <p>10주 동안 매주 다른 제약 하나로 나를 소개하고, 그 결과물을 쌓아 올리는 공간.</p>
+            <p>
+              인생그래프를 그리고, 스스로 묻고 답하고, 소설을 쓰고, 지인에게 나를 물었다. 같은
+              사람인데 방식이 바뀔 때마다 다른 모습이 나왔다.
+            </p>
+            <Spec lines={["그래프, 글, 음성, 이미지"]} />
+          </Notes>
+        </>
       );
   }
 }

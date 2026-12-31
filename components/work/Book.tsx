@@ -34,8 +34,6 @@ export type Chapter = { title: string; number: string; page: number; folio: stri
 type Props = {
   /** 이 책의 주소 */
   href: string;
-  /** 바로 아래에 설명 칸이 오는지 */
-  toNotes?: boolean;
   /** 앞표지, 펼친 면들, 뒤표지 순서 */
   faces: Face[];
   /** 760px 이하에서 대신 쓰는 한 쪽씩의 면 */
@@ -65,7 +63,7 @@ function ratioOf(faces: Face[]) {
 }
 
 /** 넘겨 보는 책. 왼쪽 절반은 이전, 오른쪽 절반은 다음이다. 마우스와 좌우 키는 Stage가 받는다. */
-export function Book({ href, toNotes, faces: wideFaces, narrowFaces, chapters }: Props) {
+export function Book({ href, faces: wideFaces, narrowFaces, chapters }: Props) {
   const narrow = useNarrow();
   const faces = narrow && narrowFaces ? narrowFaces : wideFaces;
   const [page, setPage] = useState(wideFaces[0].page);
@@ -103,7 +101,6 @@ export function Book({ href, toNotes, faces: wideFaces, narrowFaces, chapters }:
     <>
       <Stage
         href={href}
-        toNotes={toNotes}
         onPrev={index > 0 ? () => setPage(prevPage) : undefined}
         onNext={index < last ? () => setPage(nextPage) : undefined}
       >

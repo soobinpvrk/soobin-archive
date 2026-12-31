@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
-import { Credits } from "@/components/work/Credits";
 import main from "@/components/work/main.module.css";
+import { Notes, Spec } from "@/components/work/Notes";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import {
   type Magazine,
@@ -80,7 +80,11 @@ export default async function MagazinePage({
             folio: String(magazineFolio(magazine, c.page) ?? ""),
           }))}
         />
-        <Credits work={work} />
+        <Notes work={work}>
+          <p>{magazine.notes[0]}</p>
+          <p>{magazine.notes[1]}</p>
+          <Spec lines={["115×183mm", `${magazine.pageCount}페이지`]} />
+        </Notes>
       </main>
     </>
   );

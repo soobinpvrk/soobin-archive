@@ -5,7 +5,7 @@
  *
  * - href는 누르면 열리는 상세 화면이다. 매거진 두 권은 /extra/magazine, 나머지는 /works 아래에 있다.
  * - site가 있으면 상세 화면이 그 주소를 안에 띄운다.
- * - with와 experts는 상세 화면의 내용 아래에 적는다.
+ * - with와 experts는 상세 화면의 설명 옆 칸에 적는다.
  * - date는 화면에 보이는 그대로 적고, year는 헤더의 year 조건에 쓴다.
  * - 완성하지 않은 작업은 넣지 않는다.
  */
@@ -29,8 +29,8 @@ export type Work = {
   format: string;
   /** 함께 만든 사람 */
   with: string[];
-  /** Phi 수업의 전문가. role은 맡은 부분이다. */
-  experts?: { name: string; role?: string }[];
+  /** Phi 수업의 전문가 */
+  experts?: string[];
   date: string;
   year: string;
   href: string;
@@ -61,11 +61,7 @@ export const WORKS: Work[] = [
     course: "Visual Translation",
     format: "매거진",
     with: [],
-    experts: [
-      { name: "심우진", role: "제목" },
-      { name: "이주연", role: "이미지" },
-      { name: "서정민", role: "그래픽" },
-    ],
+    experts: ["서정민", "이주연"],
     date: "2026. 12.",
     year: "2026",
     href: "/works/heun",
@@ -76,7 +72,7 @@ export const WORKS: Work[] = [
     course: "Typography as Foundation",
     format: "어휘집",
     with: [],
-    experts: [{ name: "심우진" }],
+    experts: ["심우진"],
     date: "2026. 12.",
     year: "2026",
     href: "/works/sireo",
@@ -93,7 +89,7 @@ export const WORKS: Work[] = [
     course: "Beautiful Interface",
     format: "웹사이트",
     with: [],
-    experts: [{ name: "김영준" }],
+    experts: ["김영준"],
     date: "2026. 12.",
     year: "2026",
     href: "/works/phi-programs",
@@ -111,7 +107,7 @@ export const WORKS: Work[] = [
     course: "Interviewing as Exploration",
     format: "매거진",
     with: [],
-    experts: [{ name: "최성운" }],
+    experts: ["최성운"],
     date: "2026. 10.",
     year: "2026",
     href: "/extra/magazine/interviewer",
@@ -128,7 +124,7 @@ export const WORKS: Work[] = [
     course: "Interviewing as Exploration",
     format: "매거진",
     with: [],
-    experts: [{ name: "최성운" }],
+    experts: ["최성운"],
     date: "2026. 10.",
     year: "2026",
     href: "/extra/magazine/interviewee",
@@ -144,7 +140,7 @@ export const WORKS: Work[] = [
     course: "Visual Translation",
     format: "앨범 커버",
     with: ["박세희"],
-    experts: [{ name: "서정민" }, { name: "이주연" }],
+    experts: ["서정민", "이주연"],
     date: "2026. 10.",
     year: "2026",
     href: "/works/doom6",
@@ -155,7 +151,7 @@ export const WORKS: Work[] = [
     course: "Self-Introduction",
     format: "웹사이트",
     with: [],
-    experts: [{ name: "민구홍" }],
+    experts: ["민구홍"],
     date: "2026",
     year: "2026",
     href: "/works/soobinne",
