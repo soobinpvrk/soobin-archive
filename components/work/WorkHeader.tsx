@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CourseName } from "@/components/home/CourseName";
 import { Header } from "@/components/home/Header";
 import { kept } from "@/components/home/view";
-import { type FilterKey, type Filters, filterWorks, getWork, neighbors } from "@/data/works";
+import { type FilterKey, type Filters, filterWorks, getWork, nextWork } from "@/data/works";
 import { OutIcon } from "./OutIcon";
 import styles from "./WorkHeader.module.css";
 
@@ -16,7 +16,7 @@ export function WorkHeader({ href }: { href: string }) {
   const [filters, setFilters] = useState<Filters>(kept.filters);
   const work = getWork(href);
   if (!work) return null;
-  const { prev, next } = neighbors(work);
+  const next = nextWork(work);
 
   function openMain(picked: Filters) {
     kept.filters = picked;
@@ -82,18 +82,13 @@ export function WorkHeader({ href }: { href: string }) {
           >
             {work.date}
           </button>
-          <nav className={`${styles.cell} ${styles.arrows}`} aria-label="다른 작업">
-            <Link href={prev.href} aria-label={`이전 작업, ${prev.title}`}>
-              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
-                <path d="M15.5 6 H1 M6 1 L1 6 L6 11" />
-              </svg>
-            </Link>
-            <Link href={next.href} aria-label={`다음 작업, ${next.title}`}>
-              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
-                <path d="M0.5 6 H15 M10 1 L15 6 L10 11" />
-              </svg>
-            </Link>
-          </nav>
+          <Link
+            href={next.href}
+            className={`${styles.cell} ${styles.next}`}
+            aria-label={`next, 다음 작업 ${next.title}`}
+          >
+            next
+          </Link>
         </div>
       }
     />

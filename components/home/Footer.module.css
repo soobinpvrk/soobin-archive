@@ -24,6 +24,30 @@
   grid-column: span 2;
 }
 
+.interview {
+  color: var(--color-text-dim);
+}
+
+.interview p {
+  margin: 0;
+}
+
+.interview a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.interview a:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.interview svg {
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+}
+
 @media (max-width: 760px) {
   .footer {
     grid-template-columns: minmax(0, 1fr);
@@ -32,10 +56,5 @@
 
   .about {
     grid-column: auto;
-  }
-
-  /* 헤더의 한 칸 너비 */
-  .contact {
-    width: calc(50% - 3px);
   }
 }

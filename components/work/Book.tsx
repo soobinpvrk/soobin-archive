@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import styles from "./Book.module.css";
 
 export type Sheet = {
@@ -61,6 +68,9 @@ export function Book({ faces: wideFaces, narrowFaces, chapters }: Props) {
   const [tocOpen, setTocOpen] = useState(false);
   const tocButton = useRef<HTMLButtonElement>(null);
   const toc = useRef<HTMLOListElement>(null);
+  /** 마우스가 올라가 있는 절반 */
+  const [side, setSide] = useState<"prev" | "next" | null>(null);
+  const arrow = useRef<SVGSVGElement>(null);
 
   const index = Math.max(faces.findLastIndex((face) => face.page <= page), 0);
   const last = faces.length - 1;
@@ -82,6 +92,19 @@ export function Book({ faces: wideFaces, narrowFaces, chapters }: Props) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [prevPage, nextPage]);
+
+  /* 넘길 면이 없는 쪽에서는 화살표 대신 기본 커서를 둔다. */
+  const pointing =
+    (side === "prev" && index > 0) || (side === "next" && index < last) ? side : null;
+
+  /** 화살표의 가운데를 마우스 자리에 놓는다. */
+  function point(e: PointerEvent, to: "prev" | "next") {
+    if (e.pointerType !== "mouse") return;
+    if (arrow.current) {
+      arrow.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+    }
+    setSide(to);
+  }
 
   /* 목차는 책 아래에 펼쳐지므로, 화면 밖이면 보이는 곳까지 내린다. */
   useEffect(() => {
@@ -127,18 +150,40 @@ export function Book({ faces: wideFaces, narrowFaces, chapters }: Props) {
         )}
         <button
           type="button"
-          className={styles.half}
+          className={`${styles.half} ${pointing === "prev" ? styles.pointing : ""}`}
           aria-label="이전 장"
           aria-disabled={index === 0}
+          onPointerEnter={(e) => point(e, "prev")}
+          onPointerMove={(e) => point(e, "prev")}
+          onPointerLeave={() => setSide(null)}
           onClick={() => setPage(prevPage)}
         />
         <button
           type="button"
-          className={styles.half}
+          className={`${styles.half} ${pointing === "next" ? styles.pointing : ""}`}
           aria-label="다음 장"
           aria-disabled={index === last}
+          onPointerEnter={(e) => point(e, "next")}
+          onPointerMove={(e) => point(e, "next")}
+          onPointerLeave={() => setSide(null)}
           onClick={() => setPage(nextPage)}
         />
+        <svg
+          ref={arrow}
+          className={`${styles.arrow} ${pointing ? "" : styles.waiting}`}
+          width="36"
+          height="27"
+          viewBox="0 0 36 27"
+          aria-hidden="true"
+        >
+          <path
+            d={
+              pointing === "prev"
+                ? "M35 13.5 H2 M13 2.5 L2 13.5 L13 24.5"
+                : "M1 13.5 H34 M23 2.5 L34 13.5 L23 24.5"
+            }
+          />
+        </svg>
       </div>
 
       <div className={styles.bar}>

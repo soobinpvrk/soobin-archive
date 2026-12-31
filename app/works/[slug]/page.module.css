@@ -70,12 +70,6 @@
   white-space: nowrap;
 }
 
-.with {
-  margin: 0;
-  padding: 0 12px;
-  color: var(--color-text-dim);
-}
-
 @media (max-width: 760px) {
   .site {
     width: 100%;
@@ -86,8 +80,13 @@
     margin-top: max(0px, calc((100dvh - 234px - max(60dvh, 320px)) / 2));
   }
 
-  /* 남는 자리를 아래로 보내 iframe이 움직이지 않게 한다. */
   .siteLink {
+    margin-bottom: 0;
+  }
+
+  /* 남는 자리를 아래로 보내 iframe이 움직이지 않게 한다. */
+  .siteLink:last-child,
+  .siteLink ~ :last-child {
     margin-bottom: auto;
   }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
+import { Credits } from "@/components/work/Credits";
 import main from "@/components/work/main.module.css";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import {
@@ -63,7 +64,8 @@ export default async function MagazinePage({
   const { slug } = await params;
   const magazine = getMagazine(slug);
   const href = `/extra/magazine/${slug}`;
-  if (!magazine || !getWork(href)) notFound();
+  const work = getWork(href);
+  if (!magazine || !work) notFound();
 
   return (
     <>
@@ -77,6 +79,7 @@ export default async function MagazinePage({
             folio: String(magazineFolio(magazine, c.page) ?? ""),
           }))}
         />
+        <Credits work={work} />
       </main>
     </>
   );

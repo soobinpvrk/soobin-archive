@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
+import { Credits } from "@/components/work/Credits";
 import main from "@/components/work/main.module.css";
 import { Notes, type Reason, Reasons } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
@@ -138,7 +139,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
       <WorkHeader href={work.href} />
       <main className={main.main}>
         <Content slug={slug} work={work} />
-        {work.with.length > 0 && <p className={styles.with}>with {work.with.join(", ")}</p>}
+        <Credits work={work} />
       </main>
     </>
   );

@@ -5,7 +5,7 @@
  *
  * - href는 누르면 열리는 상세 화면이다. 매거진 두 권은 /extra/magazine, 나머지는 /works 아래에 있다.
  * - site가 있으면 상세 화면이 그 주소를 안에 띄운다.
- * - with는 상세 화면의 내용 아래에 적는다.
+ * - with와 experts는 상세 화면의 내용 아래에 적는다.
  * - date는 화면에 보이는 그대로 적고, year는 헤더의 year 조건에 쓴다.
  * - 완성하지 않은 작업은 넣지 않는다.
  */
@@ -27,7 +27,10 @@ export type Work = {
   title: string;
   course: string;
   format: string;
+  /** 함께 만든 사람 */
   with: string[];
+  /** Phi 수업의 전문가. role은 맡은 부분이다. */
+  experts?: { name: string; role?: string }[];
   date: string;
   year: string;
   href: string;
@@ -57,7 +60,12 @@ export const WORKS: Work[] = [
     title: "흔",
     course: "Visual Translation",
     format: "매거진",
-    with: ["심우진", "이주연", "서정민"],
+    with: [],
+    experts: [
+      { name: "심우진", role: "제목" },
+      { name: "이주연", role: "이미지" },
+      { name: "서정민", role: "그래픽" },
+    ],
     date: "2026. 12.",
     year: "2026",
     href: "/works/heun",
@@ -68,6 +76,7 @@ export const WORKS: Work[] = [
     course: "Typography as Foundation",
     format: "어휘집",
     with: [],
+    experts: [{ name: "심우진" }],
     date: "2026. 12.",
     year: "2026",
     href: "/works/sireo",
@@ -84,6 +93,7 @@ export const WORKS: Work[] = [
     course: "Beautiful Interface",
     format: "웹사이트",
     with: [],
+    experts: [{ name: "김영준" }],
     date: "2026. 12.",
     year: "2026",
     href: "/works/phi-programs",
@@ -101,6 +111,7 @@ export const WORKS: Work[] = [
     course: "Interviewing as Exploration",
     format: "매거진",
     with: [],
+    experts: [{ name: "최성운" }],
     date: "2026. 10.",
     year: "2026",
     href: "/extra/magazine/interviewer",
@@ -117,6 +128,7 @@ export const WORKS: Work[] = [
     course: "Interviewing as Exploration",
     format: "매거진",
     with: [],
+    experts: [{ name: "최성운" }],
     date: "2026. 10.",
     year: "2026",
     href: "/extra/magazine/interviewee",
@@ -132,6 +144,7 @@ export const WORKS: Work[] = [
     course: "Visual Translation",
     format: "앨범 커버",
     with: ["박세희"],
+    experts: [{ name: "서정민" }, { name: "이주연" }],
     date: "2026. 10.",
     year: "2026",
     href: "/works/doom6",
@@ -142,6 +155,7 @@ export const WORKS: Work[] = [
     course: "Self-Introduction",
     format: "웹사이트",
     with: [],
+    experts: [{ name: "민구홍" }],
     date: "2026",
     year: "2026",
     href: "/works/soobinne",
@@ -191,11 +205,7 @@ export function getWork(href: string) {
   return WORKS.find((work) => work.href === href);
 }
 
-/** 메인 순서로 앞뒤 작업. 끝에서는 처음으로 돈다. */
-export function neighbors(work: Work) {
-  const i = WORKS.indexOf(work);
-  return {
-    prev: WORKS[(i - 1 + WORKS.length) % WORKS.length],
-    next: WORKS[(i + 1) % WORKS.length],
-  };
+/** 화면 순서로 다음 작업. 마지막 다음은 처음이다. */
+export function nextWork(work: Work) {
+  return WORKS[(WORKS.indexOf(work) + 1) % WORKS.length];
 }

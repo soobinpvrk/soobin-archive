@@ -34,14 +34,7 @@
   text-overflow: ellipsis;
 }
 
-.info svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-}
-
 /* globals.css의 전역 a:hover 반전을 끈다. */
-.info a,
 .info a:hover {
   background: none;
   color: inherit;
@@ -61,18 +54,12 @@
   height: var(--bar-height);
 }
 
-.info .arrows {
+.info .next {
   display: flex;
-  padding: 0;
-}
-
-.arrows a {
-  display: flex;
-  flex: 1;
   align-items: center;
-  padding: 0 var(--bar-pad);
+  text-decoration: none;
 }
 
-.arrows a:last-child {
-  justify-content: flex-end;
+.info .next:hover {
+  background: var(--color-hover);
 }
