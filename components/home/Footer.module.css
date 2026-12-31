@@ -20,6 +20,11 @@
   line-height: 56px;
 }
 
+/* 담소의 띄어쓰기는 한글 기준이라 영문에서는 단어 사이가 넓어 보인다. */
+.about[lang="en"] {
+  word-spacing: -0.06em;
+}
+
 .links {
   list-style: none;
 }
