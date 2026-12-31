@@ -31,7 +31,6 @@ export function Footer() {
         </li>
       </ul>
       <div className={styles.blank} aria-hidden="true" />
-      <div className={styles.blank} aria-hidden="true" />
     </footer>
   );
 }
