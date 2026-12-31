@@ -20,8 +20,8 @@ export type Magazine = {
   subtitle: string;
   /** 상세 화면의 첫 칸에 적는 과제 설명 */
   task: string;
-  /** 둘째 칸에 적는 책 설명. 한 문단씩이다. */
-  notes: string[];
+  /** 둘째와 셋째 칸에 적는 책 설명 */
+  notes: [string, string];
   pageCount: number;
   /** 낱장 이미지 픽셀 크기 */
   pageWidth: number;

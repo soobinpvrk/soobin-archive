@@ -1,8 +1,8 @@
-/* 칸 간격과 여백은 components/home/Footer.module.css와 같다. */
+/* 칸 간격과 여백은 components/home/Footer.module.css와 같고, 선은 헤더의 다섯 칸과 맞는다. */
 .notes {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: 6px;
+  gap: 32px 6px;
   width: 100%;
   margin-top: 20px;
   font-size: var(--text-note);
@@ -10,43 +10,36 @@
 }
 
 .notes > * {
-  grid-column: span 2;
   margin: 0;
   padding: 12px;
   border-top: 1px solid var(--color-text);
+}
+
+.notes > :first-child {
+  grid-column: span 2;
 }
 
 .notes > * > p {
   margin: 0;
 }
 
-/* 한 칸 안의 문단 사이는 반 줄 띄운다. */
-.notes > * > p + p {
-  margin-top: calc(var(--text-note-leading) / 2);
-}
-
 .spec {
   color: var(--color-text-dim);
 }
 
-@media (min-width: 761px) {
-  .named > :nth-child(n + 3),
-  .four > * {
-    grid-column: span 1;
+/* 한 칸이 너무 좁아지면 첫 칸을 한 줄에 놓고 나머지 넷을 그 아래에 나란히 놓는다. */
+@media (max-width: 1099px) {
+  .notes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .four > :nth-child(4) {
-    grid-column: span 2;
+  .notes > :first-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 760px) {
   .notes {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 32px;
-  }
-
-  .notes > * {
-    grid-column: auto;
   }
 }

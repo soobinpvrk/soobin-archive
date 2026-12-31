@@ -5,16 +5,14 @@ import styles from "./Notes.module.css";
 
 type Props = {
   work: Work;
-  /** 이름 칸 앞에 놓는 설명. 넷이면 마지막 하나만, 셋 이하면 앞의 둘을 두 칸씩 쓴다. */
+  /** 이름 칸까지 더해 다섯 칸이 되게 넣는다. */
   children: ReactNode;
-  four?: boolean;
 };
 
-/** 작업 아래의 설명 칸들. 푸터와 같은 모양이고, 끝의 한 칸에 이름을 적는다. */
-export function Notes({ work, four, children }: Props) {
-  const named = work.with.length > 0 || Boolean(work.experts?.length);
+/** 작업 아래의 설명 다섯 칸. 푸터와 같은 모양이고, 끝에 이름을 적는다. */
+export function Notes({ work, children }: Props) {
   return (
-    <div className={`${styles.notes} ${named ? styles.named : ""} ${four ? styles.four : ""}`}>
+    <div className={styles.notes}>
       {children}
       <Credits work={work} />
     </div>
