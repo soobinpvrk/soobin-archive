@@ -23,6 +23,16 @@
   outline-offset: -1px;
 }
 
+.link:focus-visible h2 {
+  color: var(--color-hover);
+}
+
+@media (hover: hover) {
+  .link:hover h2 {
+    color: var(--color-hover);
+  }
+}
+
 .frame {
   position: relative;
   display: flex;
@@ -46,30 +56,6 @@
 .wide {
   display: block;
   height: auto;
-}
-
-.peek {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  visibility: hidden;
-}
-
-.peek img {
-  flex: none;
-}
-
-/* 표지는 투명하게만 두어 화면 읽기 프로그램에는 그대로 들린다. */
-.swap:hover .frame > img,
-.swap:focus-visible .frame > img {
-  opacity: 0;
-}
-
-.swap:hover .peek,
-.swap:focus-visible .peek {
-  visibility: visible;
 }
 
 /* 헤더의 글자와 크기와 왼쪽 끝을 맞춘다. */

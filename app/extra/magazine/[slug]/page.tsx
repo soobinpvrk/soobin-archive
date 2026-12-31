@@ -72,6 +72,7 @@ export default async function MagazinePage({
       <WorkHeader href={href} />
       <main className={main.main}>
         <Book
+          href={href}
           faces={facesOf(magazine, 2)}
           narrowFaces={facesOf(magazine, 1)}
           chapters={magazine.chapters.map((c) => ({

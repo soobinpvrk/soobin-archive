@@ -54,12 +54,42 @@
   height: var(--bar-height);
 }
 
-.info .next {
+.info .move {
+  position: relative;
+  padding: 0;
+}
+
+.move a {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
+  padding: 0 var(--bar-pad);
+  background: var(--color-info);
   text-decoration: none;
 }
 
-.info .next:hover {
+.move .next:hover {
   background: var(--color-hover);
+}
+
+.move .prev:not(:focus-visible) {
+  clip-path: inset(50%);
+}
+
+.move .prev:focus-visible {
+  z-index: 1;
+}
+
+/* 화살표 커서를 쓰는 화면 */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .move .next:not(:focus-visible) {
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .site {
+    min-width: 40px;
+  }
 }

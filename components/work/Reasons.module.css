@@ -1,8 +1,12 @@
 .reasons {
   width: 100%;
-  margin: 20px 0 0;
   font-size: var(--text-note);
   line-height: var(--text-note-leading);
+}
+
+.reasons h2 {
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .button {
@@ -37,7 +41,6 @@
 .panel {
   display: grid;
   grid-template-rows: 0fr;
-  margin: 0;
   visibility: hidden;
   transition:
     grid-template-rows 0.24s ease,
@@ -50,22 +53,35 @@
   transition-delay: 0s;
 }
 
-.clip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: 6px;
+.list {
   min-height: 0;
+  margin: 0;
   overflow: hidden;
 }
 
-/* 오른쪽 4칸 */
-.body {
-  grid-column: 3 / -1;
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 6px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-border);
+}
+
+.row dt {
+  grid-column: span 2;
+  padding: 12px;
+}
+
+.row dd {
+  grid-column: span 4;
+  margin: 0;
   padding: 12px 0;
 }
 
 /* 그림은 칸 끝까지 닿고 글만 640px에서 줄을 바꾼다. */
-.body p {
+.row dd p {
   max-width: 664px;
   margin: 0;
   padding: 0 12px;
@@ -96,8 +112,16 @@
 }
 
 @media (max-width: 760px) {
-  .body {
-    grid-column: 1 / -1;
+  .row {
+    display: block;
+  }
+
+  .row dt {
+    padding-bottom: 0;
+  }
+
+  .row dd {
+    padding-top: 4px;
   }
 
   .pictures {

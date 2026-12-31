@@ -7,37 +7,14 @@
   background: var(--color-invert-bg);
 }
 
-.siteLink {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  margin: -8px 0;
-  padding: 0 12px;
-  text-decoration: none;
+.summary h2 {
+  color: var(--color-text-dim);
+  font-size: inherit;
+  line-height: inherit;
 }
 
-/* 설명 칸을 채우는 링크 */
-.cellLink {
-  position: relative;
-  display: block;
-  margin: -12px;
-  padding: 12px;
-  text-decoration: none;
-}
-
-.cellLink svg {
-  width: 10px;
-  height: 10px;
-  margin-left: 6px;
-}
-
-.cellLink:hover,
-.siteLink:hover {
-  background: none;
-  color: var(--color-text);
-  text-decoration: underline;
+.summary p {
+  margin: 0;
 }
 
 .picture {
@@ -45,17 +22,10 @@
   height: auto;
 }
 
-/* 두 그림의 높이를 맞춘다. 좁은 화면에서는 둘을 더한 폭이 칸을 채운다. */
-.pair {
-  --height: min(64vh, calc((100vw - 18px) / (1 + 430 / 936)));
-  display: flex;
-  gap: 6px;
-}
-
-.pair img {
-  display: block;
-  width: auto;
-  height: var(--height);
+/* 정사각형 앨범 커버 */
+.cover {
+  width: min(100%, 64vh);
+  height: auto;
 }
 
 .spec {
@@ -87,13 +57,9 @@
 }
 
 @media (min-width: 761px) {
-  /* 사이트 아래로 소개 글과 전문가까지 한 화면에 들어온다. */
+  /* 사이트 아래로 소개와 전문가, 디자인 이유 버튼까지 한 화면에 들어온다. */
   .short {
-    --rest: 290px;
-  }
-
-  p.intro {
-    grid-column: span 4;
+    --rest: 370px;
   }
 }
 
@@ -105,15 +71,5 @@
     /* 아래에 무엇이 붙든 첫 화면의 가운데에 둔다. 234px = 190px + main의 위아래 여백 */
     margin-top: max(0px, calc((100vh - 234px - max(60vh, 320px)) / 2));
     margin-top: max(0px, calc((100dvh - 234px - max(60dvh, 320px)) / 2));
-  }
-
-  .siteLink {
-    margin-bottom: 0;
-  }
-
-  /* 남는 자리를 아래로 보내 iframe이 움직이지 않게 한다. */
-  .siteLink:last-child,
-  .siteLink ~ :last-child {
-    margin-bottom: auto;
   }
 }

@@ -2,6 +2,7 @@
 /* --rest: 화면 높이에서 그림이나 사이트가 쓰지 않는 만큼 */
 .main {
   --rest: 190px;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,5 +20,10 @@
     min-height: calc(100vh - 190px);
     min-height: calc(100dvh - 190px);
     padding-bottom: 12px;
+  }
+
+  /* 사이트는 스스로 가운데 자리를 잡으므로 남는 자리를 아래로 보낸다. */
+  .main:has(iframe) {
+    justify-content: flex-start;
   }
 }

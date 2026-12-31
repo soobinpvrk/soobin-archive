@@ -7,6 +7,7 @@ import main from "@/components/work/main.module.css";
 import { Notes } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
 import { type Reason, Reasons } from "@/components/work/Reasons";
+import { Stage } from "@/components/work/Stage";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
 import styles from "./page.module.css";
@@ -48,6 +49,21 @@ const DOOM6_LINKS = [
   {
     text: "청음회에서 듣기 (세 번째 앨범)",
     href: "https://pi-listening-room-oct26.ordinary-peo-4748.chatgpt.site/",
+  },
+];
+
+const PHI_SUMMARY = [
+  {
+    name: "핵심 경험",
+    text: "1년 전일제에 대한 부담과 신설 학교에 대한 불안을 넘어, 여기서 훈련하면 성장할 수 있겠다는 확신을 얻고 지원을 결심하게 한다.",
+  },
+  {
+    name: "문제",
+    text: "비슷한 글이 좁은 폭에 이어져 중요한 정보를 찾기 어려웠다. 일정과 수업, 전문가 정보도 흩어져 있어 방문자가 직접 기억하고 이어 붙여야 했다.",
+  },
+  {
+    name: "해결",
+    text: "철학은 큰 글자로, 일정은 타임라인으로, 수업은 성격별 목록으로 나눴다. 함께 봐야 할 정보는 한자리에 모으고, 큰 정보에서 작은 정보로 이어지게 했다.",
   },
 ];
 
@@ -141,7 +157,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
       <main className={main.main}>
         <Content slug={slug} work={work} />
         <Credits work={work} />
-        {slug === "phi-programs" && <Reasons items={PHI_REASONS} />}
+        {slug === "phi-programs" && <Reasons title="디자인 이유 여덟 가지" items={PHI_REASONS} />}
       </main>
     </>
   );
@@ -152,27 +168,27 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "phi-programs":
       return (
         <>
-          <iframe
-            src={work.site}
-            title={work.title}
-            className={`${styles.site} ${styles.short}`}
-          />
+          <Stage href={work.href} toNotes>
+            <iframe
+              src={work.site}
+              title={work.title}
+              className={`${styles.site} ${styles.short}`}
+            />
+          </Stage>
           <Notes>
-            <p className={styles.intro}>
-              기존 페이지는 정보가 부족하지 않았다. 다만 흩어져 있어서, 방문자가 직접 기억하고 이어
-              붙여야 했다. 그래서 새로 꾸미기보다 함께 봐야 할 정보를 한자리에 모으고, 중요한
-              순서대로 다시 놓았다.
-            </p>
-            <div>
-              <SiteLink work={work} className={styles.cellLink} />
-            </div>
+            {PHI_SUMMARY.map(({ name, text }) => (
+              <div key={name} className={styles.summary}>
+                <h2>{name}</h2>
+                <p>{text}</p>
+              </div>
+            ))}
           </Notes>
         </>
       );
     case "heun":
       return (
         <>
-          <Book faces={HEUN} />
+          <Book href={work.href} faces={HEUN} toNotes />
           <Notes>
             <p>
               지울 수 있어서 좋았던 연필을, 정말 좋아했을까. 지우던 나에서 남기는 나로 바뀌어 온
@@ -193,7 +209,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "sireo":
       return (
         <>
-          <Book faces={SIREO} />
+          <Book href={work.href} faces={SIREO} toNotes />
           <Notes>
             <p>
               싫어하는 사람이나 상황을 적고, 그에 맞는 단어를 직접 만든 어휘집. 싫은 것을 꺼내 놓되
@@ -215,22 +231,17 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "doom6":
       return (
         <>
-          <div className={styles.pair}>
+          <Stage href={work.href} toNotes>
             <Image
               src={work.thumb.src}
               alt={work.thumb.alt}
               width={work.thumb.width}
               height={work.thumb.height}
+              sizes="(max-width: 760px) 100vw, 64vh"
+              className={styles.cover}
               priority
             />
-            <Image
-              src="/works/doom6-phone.jpg"
-              alt="휴대폰 음악 앱에서 연 Doom6 재생 목록"
-              width={430}
-              height={936}
-              priority
-            />
-          </div>
+          </Stage>
           <Notes>
             <p>
               들뜨고 싶지만 너무 들뜨고 싶지는 않은 주말 저녁을 위한 전자음악 컴필레이션 ‘Doom6’.
@@ -257,15 +268,17 @@ function Content({ slug, work }: { slug: string; work: Work }) {
     case "happy-phi-year":
       return (
         <>
-          <Image
-            src="/works/happy-phi-year-set.jpg"
-            alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
-            width={3000}
-            height={2000}
-            sizes="(max-width: 760px) 100vw, 120vh"
-            className={styles.picture}
-            priority
-          />
+          <Stage href={work.href} toNotes>
+            <Image
+              src="/works/happy-phi-year-set.jpg"
+              alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
+              width={3000}
+              height={2000}
+              sizes="(max-width: 760px) 100vw, 120vh"
+              className={styles.picture}
+              priority
+            />
+          </Stage>
           <Notes>
             <p>붉은 양의 해, 2027년 정미년을 맞아 만든 연하장.</p>
             <p>
@@ -280,20 +293,9 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       );
     default:
       return (
-        <>
+        <Stage href={work.href}>
           <iframe src={work.site} title={work.title} className={styles.site} />
-          <SiteLink work={work} className={styles.siteLink} />
-        </>
+        </Stage>
       );
   }
-}
-
-function SiteLink({ work, className }: { work: Work; className: string }) {
-  return (
-    <a href={work.site} target="_blank" rel="noopener noreferrer" className={className}>
-      사이트 전체로 보기
-      <OutIcon />
-      <span className={styles.notice}>새 탭에서 열림</span>
-    </a>
-  );
 }

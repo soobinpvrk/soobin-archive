@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CourseName } from "@/components/home/CourseName";
 import { Header } from "@/components/home/Header";
 import { kept } from "@/components/home/view";
-import { type FilterKey, type Filters, filterWorks, getWork, nextWork } from "@/data/works";
+import { type FilterKey, type Filters, filterWorks, getWork, nextWork, prevWork } from "@/data/works";
 import { OutIcon } from "./OutIcon";
 import styles from "./WorkHeader.module.css";
 
@@ -16,6 +16,7 @@ export function WorkHeader({ href }: { href: string }) {
   const [filters, setFilters] = useState<Filters>(kept.filters);
   const work = getWork(href);
   if (!work) return null;
+  const prev = prevWork(work);
   const next = nextWork(work);
 
   function openMain(picked: Filters) {
@@ -82,13 +83,15 @@ export function WorkHeader({ href }: { href: string }) {
           >
             {work.date}
           </button>
-          <Link
-            href={next.href}
-            className={`${styles.cell} ${styles.next}`}
-            aria-label={`next, 다음 작업 ${next.title}`}
-          >
-            next
-          </Link>
+          {/* 마우스로는 화살표 커서로 옮기고, 이 링크는 초점이 갈 때만 보인다. */}
+          <div className={`${styles.cell} ${styles.move}`}>
+            <Link href={prev.href} className={styles.prev} aria-label={`prev, 이전 작업 ${prev.title}`}>
+              prev
+            </Link>
+            <Link href={next.href} className={styles.next} aria-label={`next, 다음 작업 ${next.title}`}>
+              next
+            </Link>
+          </div>
         </div>
       }
     />

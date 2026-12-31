@@ -23,15 +23,6 @@ export type WorkThumb = {
   size?: number;
 };
 
-/** 메인의 칸에 마우스를 올리면 표지 대신 보이는 다른 면 */
-export type WorkPeek = {
-  /** 한 장, 또는 틈 없이 나란히 놓을 두 장 */
-  images: { src: string; width: number; height: number }[];
-  /** 뜻은 thumb과 같다. */
-  wide?: boolean;
-  size?: number;
-};
-
 export type Work = {
   title: string;
   course: string;
@@ -45,7 +36,6 @@ export type Work = {
   href: string;
   site?: string;
   thumb: WorkThumb;
-  peek: WorkPeek;
 };
 
 export const WORKS: Work[] = [
@@ -65,11 +55,6 @@ export const WORKS: Work[] = [
       wide: true,
       size: 58,
     },
-    peek: {
-      images: [{ src: "/works/happy-phi-year-back.jpg", width: 1500, height: 1000 }],
-      wide: true,
-      size: 58,
-    },
   },
   {
     title: "흔",
@@ -85,10 +70,6 @@ export const WORKS: Work[] = [
     year: "2026",
     href: "/works/heun",
     thumb: { src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
-    peek: {
-      images: [{ src: "/works/heun/02.jpg", width: 2000, height: 1415 }],
-      wide: true,
-    },
   },
   {
     title: "싫어",
@@ -104,10 +85,6 @@ export const WORKS: Work[] = [
       width: 1000,
       height: 1579,
       alt: "어휘집 싫어 표지",
-      size: 58,
-    },
-    peek: {
-      images: [{ src: "/works/sireo/03.jpg", width: 2000, height: 1579 }],
       size: 58,
     },
   },
@@ -128,9 +105,6 @@ export const WORKS: Work[] = [
       alt: "Phi Programs 리뉴얼 웹사이트의 첫 화면",
       wide: true,
     },
-    peek: {
-      images: [{ src: "/works/phi-programs/traits-after.jpg", width: 1200, height: 1002 }],
-    },
   },
   {
     title: "나를 움직일 방법",
@@ -148,12 +122,6 @@ export const WORKS: Work[] = [
       alt: "매거진 나를 움직일 방법 표지",
       raised: true,
     },
-    peek: {
-      images: [
-        { src: "/magazine/interviewer/p02.webp", width: 996, height: 1585 },
-        { src: "/magazine/interviewer/p03.webp", width: 996, height: 1585 },
-      ],
-    },
   },
   {
     title: "재미와 자유",
@@ -170,12 +138,6 @@ export const WORKS: Work[] = [
       height: 1585,
       alt: "매거진 재미와 자유 표지",
     },
-    peek: {
-      images: [
-        { src: "/magazine/interviewee/p20.webp", width: 996, height: 1585 },
-        { src: "/magazine/interviewee/p21.webp", width: 996, height: 1585 },
-      ],
-    },
   },
   {
     title: "Doom6",
@@ -187,9 +149,6 @@ export const WORKS: Work[] = [
     year: "2026",
     href: "/works/doom6",
     thumb: { src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버", size: 58 },
-    peek: {
-      images: [{ src: "/works/doom6-phone.jpg", width: 430, height: 936 }],
-    },
   },
   {
     title: "수빈이네",
@@ -206,10 +165,6 @@ export const WORKS: Work[] = [
       width: 1280,
       height: 768,
       alt: "수빈이네 웹사이트의 첫 화면, 안녕하세요 저는",
-      wide: true,
-    },
-    peek: {
-      images: [{ src: "/works/soobinne-list.jpg", width: 1280, height: 768 }],
       wide: true,
     },
   },
@@ -253,4 +208,8 @@ export function getWork(href: string) {
 /** 화면 순서로 다음 작업. 마지막 다음은 처음이다. */
 export function nextWork(work: Work) {
   return WORKS[(WORKS.indexOf(work) + 1) % WORKS.length];
+}
+
+export function prevWork(work: Work) {
+  return WORKS[(WORKS.indexOf(work) + WORKS.length - 1) % WORKS.length];
 }

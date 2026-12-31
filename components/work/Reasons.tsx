@@ -11,24 +11,14 @@ export type Reason = {
   pictures?: { src: string; height: number; alt: string; caption: string }[];
 };
 
-/** 요소마다 그렇게 만든 이유. 줄을 누르면 하나씩 따로 펼쳐진다. */
-export function Reasons({ items }: { items: Reason[] }) {
-  return (
-    <dl className={styles.reasons}>
-      {items.map((item) => (
-        <Row key={item.name} {...item} />
-      ))}
-    </dl>
-  );
-}
-
-function Row({ name, reason, pictures }: Reason) {
+/** 요소마다 그렇게 만든 이유. 버튼 하나로 모두 펼치고 접는다. */
+export function Reasons({ title, items }: { title: string; items: Reason[] }) {
   const id = useId();
   const [open, setOpen] = useState(false);
 
   return (
-    <div>
-      <dt>
+    <div className={styles.reasons}>
+      <h2>
         <button
           type="button"
           className={styles.button}
@@ -36,33 +26,38 @@ function Row({ name, reason, pictures }: Reason) {
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          {name}
+          {title}
           <span aria-hidden="true">{open ? "−" : "+"}</span>
         </button>
-      </dt>
-      <dd id={id} className={`${styles.panel} ${open ? styles.open : ""}`}>
-        <div className={styles.clip}>
-          <div className={styles.body}>
-            <p>{reason}</p>
-            {pictures && (
-              <div className={styles.pictures}>
-                {pictures.map(({ src, height, alt, caption }) => (
-                  <figure key={src}>
-                    <Image
-                      src={src}
-                      alt={alt}
-                      width={1200}
-                      height={height}
-                      sizes="(max-width: 760px) 100vw, 33vw"
-                    />
-                    <figcaption>{caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </dd>
+      </h2>
+      <div id={id} className={`${styles.panel} ${open ? styles.open : ""}`}>
+        <dl className={styles.list}>
+          {items.map(({ name, reason, pictures }) => (
+            <div key={name} className={styles.row}>
+              <dt>{name}</dt>
+              <dd>
+                <p>{reason}</p>
+                {pictures && (
+                  <div className={styles.pictures}>
+                    {pictures.map(({ src, height, alt, caption }) => (
+                      <figure key={src}>
+                        <Image
+                          src={src}
+                          alt={alt}
+                          width={1200}
+                          height={height}
+                          sizes="(max-width: 760px) 100vw, 33vw"
+                        />
+                        <figcaption>{caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   );
 }

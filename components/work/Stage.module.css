@@ -1,0 +1,58 @@
+/* 그림이 놓이는 구역. 뒤에 깔려 있어 아래의 글과 링크를 가리지 않는다. */
+.stage {
+  position: relative;
+  z-index: -1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 마우스를 받는 넓이. 위로는 헤더 밑까지, 옆으로는 화면 끝까지, 아래로는 다음 글까지 닿는다. */
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: -100vh -6px -20px;
+  content: "";
+}
+
+/* 설명 칸은 그림에서 40px 떨어져 있다. */
+.toNotes::before {
+  bottom: -40px;
+}
+
+/* 커서를 대신하는 화살표. 흰 종이에서는 검게, 검은 종이에서는 희게 보인다. */
+.arrow {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pointing,
+  .pointing * {
+    cursor: none;
+  }
+
+  /* iframe에 들어가면 이 화면에는 알려지지 않는다. 화살표가 있는 동안은 여기서 먼저 받아 지운다. */
+  .pointing iframe {
+    pointer-events: none;
+  }
+
+  .shown {
+    display: block;
+  }
+}
