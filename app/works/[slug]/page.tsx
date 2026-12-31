@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
 import main from "@/components/work/main.module.css";
-import { Notes, Reasons } from "@/components/work/Notes";
+import { Notes, type Reason, Reasons } from "@/components/work/Notes";
 import { OutIcon } from "@/components/work/OutIcon";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
@@ -49,21 +49,25 @@ const DOOM6_LINKS = [
   },
 ];
 
-const PHI_REASONS = [
+const PHI_REASONS: Reason[] = [
   {
     name: "첫 화면",
     reason:
       "도구가 아니라 사고방식을 가르친다는 점이 이 학교를 고를 이유라서 제목으로 두었다. 다만 프로그램을 보러 온 사람이 헤매지 않게, 기간과 시수, 개강 같은 개요를 같은 화면에 놓았다.",
+    pictures: [
+      { src: "/works/phi-programs/first-before.jpg", height: 708, alt: "기존 첫 화면", caption: "기존, 2026. 11." },
+      { src: "/works/phi-programs/first-after.jpg", height: 708, alt: "리뉴얼한 첫 화면", caption: "리뉴얼" },
+    ],
   },
   {
     name: "지원 대상",
     reason:
-      "따로 강조하던 지원 자격을 개요의 한 칸으로 옮겼다. 자격은 지원할 때 확인하는 조건이지, 학교를 이해하는 출발점은 아니다.",
+      "소개 글 한 문단을 차지하던 지원 자격을 개요의 한 칸으로 옮겼다. 자격은 지원할 때 확인하는 조건이지, 학교를 이해하는 출발점은 아니다.",
   },
   {
     name: "상단 메뉴",
     reason:
-      "본문과 같은 흰색으로 두었다. 검은 바는 구분이 분명하지만 제목보다 먼저 보인다. 메뉴에서 검은색은 신청 버튼에만 썼다.",
+      "검은 바도 검토했지만 기존의 흰색을 유지했다. 검은 바는 구분이 분명한 대신 제목보다 먼저 보인다. 메뉴에서 검은색은 신청 버튼에만 썼다.",
   },
   {
     name: "배경색",
@@ -74,6 +78,10 @@ const PHI_REASONS = [
     name: "역량과 태도",
     reason:
       "역량은 무엇을 훈련하는지, 태도는 어떻게 배우는지를 말한다. 둘이 함께 '스스로 답을 찾는 사고방식'을 만들기 때문에, 위아래로 나누지 않고 나란히 두었다.",
+    pictures: [
+      { src: "/works/phi-programs/traits-before.jpg", height: 1489, alt: "기존 역량과 태도", caption: "기존, 2026. 11." },
+      { src: "/works/phi-programs/traits-after.jpg", height: 1002, alt: "리뉴얼한 역량과 태도", caption: "리뉴얼" },
+    ],
   },
   {
     name: "연간구조",
@@ -84,11 +92,25 @@ const PHI_REASONS = [
     name: "방학과 캠프",
     reason:
       "따로 떨어져 있던 캠프를 연간구조 안에 넣었다. 언제 하는지를 알아야 무엇을 하는지도 이해된다.",
+    pictures: [
+      {
+        src: "/works/phi-programs/camp-before.jpg",
+        height: 1086,
+        alt: "기존 방학과 캠프",
+        caption:
+          "기존, 2026. 11. 연간 구조와 캠프 설명 사이에 다른 내용 네 묶음이 있었다.",
+      },
+      { src: "/works/phi-programs/camp-after.jpg", height: 1602, alt: "리뉴얼한 방학과 캠프", caption: "리뉴얼" },
+    ],
   },
   {
     name: "수업과 전문가",
     reason:
       "무엇을 누구에게 배우는지는 함께 궁금한 정보다. 수업 이름 옆에 전문가와 설명을 붙여, 페이지를 오가지 않고 비교하게 했다.",
+    pictures: [
+      { src: "/works/phi-programs/course-before.jpg", height: 1071, alt: "기존 수업과 전문가", caption: "기존, 2026. 11." },
+      { src: "/works/phi-programs/course-after.jpg", height: 1071, alt: "리뉴얼한 수업과 전문가", caption: "리뉴얼" },
+    ],
   },
 ];
 
@@ -123,13 +145,27 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 }
 
 function Content({ slug, work }: { slug: string; work: Work }) {
-  const site = <iframe src={work.site} title={work.title} className={styles.site} />;
+  const site = (
+    <>
+      <iframe src={work.site} title={work.title} className={styles.site} />
+      <a
+        href={work.site}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.siteLink}
+      >
+        사이트 전체로 보기
+        <OutIcon />
+        <span className={styles.notice}>새 탭에서 열림</span>
+      </a>
+    </>
+  );
 
   switch (slug) {
     case "phi-programs":
       return (
         <>
-          <div className={styles.described}>{site}</div>
+          {site}
           <Reasons items={PHI_REASONS}>
             기존 페이지는 정보가 부족하지 않았다. 다만 흩어져 있어서, 방문자가 직접 기억하고 이어
             붙여야 했다. 그래서 새로 꾸미기보다 함께 봐야 할 정보를 한자리에 모으고, 중요한
@@ -224,15 +260,27 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       );
     case "happy-phi-year":
       return (
-        <Image
-          src="/works/happy-phi-year-set.jpg"
-          alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
-          width={3000}
-          height={2000}
-          sizes="(max-width: 760px) 100vw, 120vh"
-          className={styles.picture}
-          priority
-        />
+        <>
+          <Image
+            src="/works/happy-phi-year-set.jpg"
+            alt="연하장 Happy Phi Year의 앞면과 뒷면 두 장. 앞면에는 양의 눈과 황금비 나선이, 뒷면에는 붉은 글씨로 새해 인사가 있다."
+            width={3000}
+            height={2000}
+            sizes="(max-width: 760px) 100vw, 120vh"
+            className={styles.picture}
+            priority
+          />
+          <Notes>
+            <p>붉은 양의 해, 2027년 정미년을 맞아 만든 연하장.</p>
+            <p>
+              양의 곱슬거리는 털 위에 황금비 나선을 겹쳤다. 제목의 Phi는 황금비를 나타내는 기호
+              φ이자, 지금 다니는 학교의 이름이다.
+            </p>
+            <p>
+              {"뒷면은 두 가지다. 하나는 'Wishing you'의 you를 암양을 뜻하는 ewe로 바꿔 완벽한 비율의 한 해를 빌었고, 하나는 넓게 보고 황금빛으로 자라자는 뜻으로 'See wide. Grow golden.'이라고 적었다."}
+            </p>
+          </Notes>
+        </>
       );
     default:
       return site;

@@ -7,9 +7,21 @@
   background: var(--color-invert-bg);
 }
 
-/* 아래에 설명이 붙는 사이트. 상자는 없는 셈 치고 안의 iframe만 놓는다. */
-.described {
-  display: contents;
+.siteLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin: -8px 0;
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.siteLink:hover {
+  background: none;
+  color: var(--color-text);
+  text-decoration: underline;
 }
 
 .picture {
@@ -69,11 +81,13 @@
     width: 100%;
     height: 60vh;
     height: 60dvh;
-  }
-
-  /* 설명이 없을 때처럼 첫 화면의 가운데에 둔다. 234px = 190px + main의 위아래 여백 */
-  .described .site {
+    /* 아래에 무엇이 붙든 첫 화면의 가운데에 둔다. 234px = 190px + main의 위아래 여백 */
     margin-top: max(0px, calc((100vh - 234px - max(60vh, 320px)) / 2));
     margin-top: max(0px, calc((100dvh - 234px - max(60dvh, 320px)) / 2));
+  }
+
+  /* 남는 자리를 아래로 보내 iframe이 움직이지 않게 한다. */
+  .siteLink {
+    margin-bottom: auto;
   }
 }
