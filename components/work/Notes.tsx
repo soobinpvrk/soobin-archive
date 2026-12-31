@@ -5,17 +5,16 @@ import styles from "./Notes.module.css";
 
 type Props = {
   work: Work;
-  /** 이름 칸이 있을 때 한 칸만 쓰는 설명. 나머지 둘은 두 칸씩 쓴다. */
-  short?: "first" | "third";
-  /** 설명 셋 */
+  /** 이름 칸 앞에 놓는 설명. 넷이면 마지막 하나만, 셋 이하면 앞의 둘을 두 칸씩 쓴다. */
   children: ReactNode;
+  four?: boolean;
 };
 
 /** 작업 아래의 설명 칸들. 푸터와 같은 모양이고, 끝의 한 칸에 이름을 적는다. */
-export function Notes({ work, short = "third", children }: Props) {
+export function Notes({ work, four, children }: Props) {
   const named = work.with.length > 0 || Boolean(work.experts?.length);
   return (
-    <div className={`${styles.notes} ${named ? styles[short] : ""}`}>
+    <div className={`${styles.notes} ${named ? styles.named : ""} ${four ? styles.four : ""}`}>
       {children}
       <Credits work={work} />
     </div>
@@ -34,9 +33,4 @@ export function Spec({ lines }: { lines: string[] }) {
       ))}
     </p>
   );
-}
-
-/** 선만 남기는 빈칸. 좁은 화면에서는 없앤다. */
-export function Blank() {
-  return <div className={styles.blank} aria-hidden="true" />;
 }

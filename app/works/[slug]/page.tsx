@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Book, type Face } from "@/components/work/Book";
 import main from "@/components/work/main.module.css";
-import { Blank, Notes, Spec } from "@/components/work/Notes";
+import { Notes, Spec } from "@/components/work/Notes";
 import { type Reason, Reasons } from "@/components/work/Reasons";
 import { Stage } from "@/components/work/Stage";
 import { WorkHeader } from "@/components/work/WorkHeader";
@@ -40,6 +40,10 @@ const SIREO: Face[] = [
 }));
 
 const PHI_SUMMARY = [
+  {
+    name: "과제",
+    text: "핵심 경험을 정하고 레퍼런스의 원리를 분석해, Phi의 Programs 페이지를 매주 고쳐 가는 과제.",
+  },
   {
     name: "핵심 경험",
     text: "1년 전일제에 대한 부담과 신설 학교에 대한 불안을 넘어, 여기서 훈련하면 성장할 수 있겠다는 확신을 얻고 지원을 결심하게 한다.",
@@ -161,7 +165,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               className={`${styles.site} ${styles.short}`}
             />
           </Stage>
-          <Notes work={work} short="first">
+          <Notes work={work} four>
             {PHI_SUMMARY.map(({ name, text }) => (
               <div key={name} className={styles.summary}>
                 <h2>{name}</h2>
@@ -177,13 +181,19 @@ function Content({ slug, work }: { slug: string; work: Work }) {
           <Book href={work.href} faces={HEUN} />
           <Notes work={work}>
             <p>
-              지울 수 있어서 좋았던 연필을, 정말 좋아했을까. 지우던 나에서 남기는 나로 바뀌어 온
-              과정을 연필의 농도로 기록했다.
+              {"'A Thing I Love'. 좋아하는 문화 하나를 처음 접하는 사람에게 소개하는 매거진을 만드는 과제. "}
+              앞선 과제에서 둘이 나눠 맡던 이미지와 그래픽을 이번에는 혼자 했다.
             </p>
-            <p>
-              흔적의 흔, 흔하디흔하다의 흔, 마흔과 아흔에서 열을 뜻하는 흔. 한 가지 뜻으로 묶이지
-              않도록 한자로 쓰지 않았다.
-            </p>
+            <div>
+              <p>
+                지울 수 있어서 좋았던 연필을, 정말 좋아했을까. 지우던 나에서 남기는 나로 바뀌어 온
+                과정을 연필의 농도로 기록했다.
+              </p>
+              <p>
+                흔적의 흔, 흔하디흔하다의 흔, 마흔과 아흔에서 열을 뜻하는 흔. 한 가지 뜻으로 묶이지
+                않도록 한자로 쓰지 않았다.
+              </p>
+            </div>
             <Spec lines={["A4 세로, 표지 포함 16페이지", "실로 묶은 중철 제본"]} />
           </Notes>
         </>
@@ -194,14 +204,20 @@ function Content({ slug, work }: { slug: string; work: Work }) {
           <Book href={work.href} faces={SIREO} />
           <Notes work={work}>
             <p>
-              싫어하는 사람이나 상황을 적고, 그에 맞는 단어를 직접 만든 어휘집. 싫은 것을 꺼내 놓되
-              감정적이지 않게, 담담한 말투로 풀이했다.
+              Art of Reading 수업에서 만든 어휘집으로 책의 구조를 잡고, 매주 바뀌는 글에 맞춰 조판을
+              고쳐 가는 과제.
             </p>
-            <p>
-              {"제목 아래에는 '사실 모르겠어'를 붙였다. "}
-              이런 걸 싫다고 해도 되나. 진짜 싫어하는 게 맞나. 나도 이런 면이 있지 않을까.
-              반신반의하는 마음이라 표지도 반만 칠했다.
-            </p>
+            <div>
+              <p>
+                싫어하는 사람이나 상황을 적고, 그에 맞는 단어를 직접 만든 어휘집. 싫은 것을 꺼내 놓되
+                감정적이지 않게, 담담한 말투로 풀이했다.
+              </p>
+              <p>
+                {"제목 아래에는 '사실 모르겠어'를 붙였다. "}
+                이런 걸 싫다고 해도 되나. 진짜 싫어하는 게 맞나. 나도 이런 면이 있지 않을까.
+                반신반의하는 마음이라 표지도 반만 칠했다.
+              </p>
+            </div>
             <Spec lines={["95×150mm", "주머니에 쏙 들어가는 크기"]} />
           </Notes>
         </>
@@ -221,6 +237,17 @@ function Content({ slug, work }: { slug: string; work: Work }) {
             />
           </Stage>
           <Notes work={work}>
+            <div>
+              <p>
+                이미지와 그래픽을 맡은 두 사람이 한 팀으로 콘셉트를 정하고, 4주 동안 앨범 커버를 만드는
+                과제. 여기서는 그래픽을 맡았다.
+              </p>
+              <p>
+                미니어처처럼 작은 인물들이 조금씩 다른 걸음으로 반복되고, 그 위로 원형 비트가 세로로
+                떨어진다. 쿨그레이 톤 위에 좌우로 뒤집혀 이어지는 둥근 로고타입으로 가볍고 세련된
+                반복과 변주를 완성했다.
+              </p>
+            </div>
             <p>
               둠— 둠— 둠— 둠칫— 둠칫— 둠칫둠칫—
               <br />
@@ -232,12 +259,6 @@ function Content({ slug, work }: { slug: string; work: Work }) {
               <br />
               성수 힙쟁이를 위한 앨범.
             </p>
-            <p>
-              미니어처처럼 작은 인물들이 조금씩 다른 걸음으로 반복되고, 그 위로 원형 비트가 세로로
-              떨어진다. 쿨그레이 톤 위에 좌우로 뒤집혀 이어지는 둥근 로고타입으로 가볍고 세련된
-              반복과 변주를 완성했다.
-            </p>
-            <Blank />
           </Notes>
         </>
       );
@@ -278,7 +299,10 @@ function Content({ slug, work }: { slug: string; work: Work }) {
             />
           </Stage>
           <Notes work={work}>
-            <p>10주 동안 매주 다른 제약 하나로 나를 소개하고, 그 결과물을 쌓아 올리는 공간.</p>
+            <p>
+              매주 제약 하나로 자기소개를 하고, 결과물을 누구나 들어올 수 있는 공간에 쌓는 과제. 제약은
+              형식만 정해지고, 누구에게 어떻게 소개할지는 스스로 정한다.
+            </p>
             <p>
               인생그래프를 그리고, 스스로 묻고 답하고, 소설을 쓰고, 지인에게 나를 물었다. 같은
               사람인데 방식이 바뀔 때마다 다른 모습이 나왔다.

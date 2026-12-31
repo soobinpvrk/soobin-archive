@@ -1,8 +1,3 @@
-/* with와 experts 사이는 한 줄 띄운다. */
-.credits > * + * {
-  margin-top: var(--text-note-leading);
-}
-
-.credits dt {
+.label {
   color: var(--color-text-dim);
 }

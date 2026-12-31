@@ -13,10 +13,6 @@
   line-height: inherit;
 }
 
-.summary p {
-  margin: 0;
-}
-
 .picture {
   width: min(100%, calc((100vh - var(--rest)) * 1.5));
   height: auto;

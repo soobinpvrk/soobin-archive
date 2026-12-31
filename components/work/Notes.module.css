@@ -16,15 +16,27 @@
   border-top: 1px solid var(--color-text);
 }
 
+.notes > * > p {
+  margin: 0;
+}
+
+/* 한 칸 안의 문단 사이는 반 줄 띄운다. */
+.notes > * > p + p {
+  margin-top: calc(var(--text-note-leading) / 2);
+}
+
 .spec {
   color: var(--color-text-dim);
 }
 
 @media (min-width: 761px) {
-  .first > :first-child,
-  .third > :nth-child(3),
-  .notes > :nth-child(4) {
+  .named > :nth-child(n + 3),
+  .four > * {
     grid-column: span 1;
+  }
+
+  .four > :nth-child(4) {
+    grid-column: span 2;
   }
 }
 
@@ -36,9 +48,5 @@
 
   .notes > * {
     grid-column: auto;
-  }
-
-  .blank {
-    display: none;
   }
 }

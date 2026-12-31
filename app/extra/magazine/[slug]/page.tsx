@@ -81,8 +81,12 @@ export default async function MagazinePage({
           }))}
         />
         <Notes work={work}>
-          <p>{magazine.notes[0]}</p>
-          <p>{magazine.notes[1]}</p>
+          <p>{magazine.task}</p>
+          <div>
+            {magazine.notes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+          </div>
           <Spec lines={["115×183mm", `${magazine.pageCount}페이지`]} />
         </Notes>
       </main>
