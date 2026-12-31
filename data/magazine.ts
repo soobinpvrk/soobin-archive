@@ -14,7 +14,7 @@ export type MagazineChapter = {
 
 export type Magazine = {
   slug: string;
-  /** 메인 목록·breadcrumb에 보일 이름 */
+  /** 작업 이름 */
   label: string;
   title: string;
   subtitle: string;
@@ -76,7 +76,6 @@ export const INTERVIEWEE: Magazine = {
   ],
 };
 
-/* 매거진 상세 탭에 보이는 순서 */
 export const MAGAZINES: Magazine[] = [INTERVIEWEE, INTERVIEWER];
 
 export function getMagazine(slug: string) {

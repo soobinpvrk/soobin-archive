@@ -1,6 +1,13 @@
 "use client";
 
-import { type FocusEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   FILTER_KEYS,
   type FilterKey,
@@ -17,9 +24,19 @@ type Props = {
   filters: Filters;
   onPick: (key: FilterKey, value?: string) => void;
   onHome: () => void;
+  homeLabel?: string;
+  /** 상세 화면에서 헤더 아래에 붙는 정보 줄 */
+  info?: ReactNode;
 };
 
-export function Header({ works, filters, onPick, onHome }: Props) {
+export function Header({
+  works,
+  filters,
+  onPick,
+  onHome,
+  homeLabel = "박수빈, 처음으로",
+  info,
+}: Props) {
   /* 선택지가 펼쳐진 칸. 한 번에 하나만 열린다. */
   const [openKey, setOpenKey] = useState<FilterKey | null>(null);
   /* 좁은 화면에서 menu를 눌러 네 칸을 펼쳤는지 */
@@ -122,7 +139,7 @@ export function Header({ works, filters, onPick, onHome }: Props) {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${info ? styles.solid : ""}`}>
         <button
           type="button"
           className={`${styles.cell} ${styles.home}`}
@@ -130,7 +147,7 @@ export function Header({ works, filters, onPick, onHome }: Props) {
             setListOpen(false);
             onHome();
           }}
-          aria-label="박수빈, 처음으로"
+          aria-label={homeLabel}
         >
           .psb
         </button>
@@ -225,12 +242,17 @@ export function Header({ works, filters, onPick, onHome }: Props) {
           </button>
         </div>
 
+        {info}
+
         <div
           ref={list}
           id="works-list"
           className={`${styles.list} ${listOpen ? styles.listOpen : ""} ${
             menuOpen ? styles.listBelowMenu : ""
           }`}
+          onClick={(e) => {
+            if ((e.target as Element).closest("a")) setListOpen(false);
+          }}
         >
           <div className={styles.panel}>
             <Index works={works} />
@@ -238,7 +260,11 @@ export function Header({ works, filters, onPick, onHome }: Props) {
         </div>
       </header>
       {/* 고정된 헤더가 차지할 자리. 좁은 화면에서 menu를 펼치면 함께 늘어난다. */}
-      <div className={`${styles.space} ${menuOpen ? styles.spaceOpen : ""}`} />
+      <div
+        className={`${styles.space} ${menuOpen ? styles.spaceOpen : ""} ${
+          info ? styles.spaceInfo : ""
+        }`}
+      />
     </>
   );
 }

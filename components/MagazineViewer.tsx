@@ -108,6 +108,8 @@ export function MagazineViewer({ magazine }: Props) {
   // 키보드
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      /* 헤더의 선택지에서 이미 쓴 키는 넘기는 데 쓰지 않는다. */
+      if (e.defaultPrevented) return;
       const target = e.target as HTMLElement | null;
       if (target && target.closest("input, textarea, [role='slider']")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") {

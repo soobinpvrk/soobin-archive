@@ -1,0 +1,62 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 6px 48px;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-leading);
+}
+
+.site {
+  width: 78%;
+  height: calc(100vh - 220px);
+  height: calc(100dvh - 220px);
+  min-height: 320px;
+  border: 0;
+  background: var(--color-invert-bg);
+}
+
+.picture {
+  width: min(100%, calc((100vh - 220px) * 1.5));
+  height: auto;
+}
+
+/* 두 그림의 높이를 맞춘다. 좁은 화면에서는 둘을 더한 폭이 칸을 채운다. */
+.pair {
+  --height: min(64vh, calc((100vw - 18px) / (1 + 430 / 936)));
+  display: flex;
+  gap: 6px;
+}
+
+.pair img {
+  display: block;
+  width: auto;
+  height: var(--height);
+}
+
+.text,
+.with {
+  margin: 0;
+  padding: 0 12px;
+}
+
+.with {
+  color: var(--color-text-dim);
+}
+
+@media (max-width: 760px) {
+  /* 헤더와 정보 줄을 뺀 나머지 화면의 가운데에 놓는다. */
+  .main {
+    justify-content: center;
+    min-height: calc(100vh - 190px);
+    min-height: calc(100dvh - 190px);
+    padding-bottom: 12px;
+  }
+
+  .site {
+    width: 100%;
+    height: 60vh;
+    height: 60dvh;
+  }
+}

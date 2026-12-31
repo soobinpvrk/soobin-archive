@@ -50,66 +50,6 @@
   height: auto;
 }
 
-.photo {
-  object-fit: cover;
-}
-
-.text {
-  max-width: 460px;
-  margin: 0;
-  padding: 24px;
-  box-sizing: content-box;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.audio {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
-  padding: 24px;
-}
-
-.audioLine {
-  width: 45%;
-  height: 1px;
-  background: var(--color-rule);
-}
-
-.graph {
-  margin: 0;
-  padding: 24px;
-  font-size: var(--text-ui);
-  line-height: var(--text-ui-leading);
-  list-style: none;
-}
-
-.graph li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 24px;
-}
-
-/* 점의 뜻은 인생그래프 상세와 같다: 채움은 충족, 점선은 풀려난 것. */
-.dot {
-  flex: none;
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--color-text);
-  border-radius: 50%;
-}
-
-.fulfilled {
-  background: var(--color-text);
-}
-
-.released {
-  border: 1px dashed var(--color-text-dim);
-}
-
 .caption {
   display: flex;
   justify-content: space-between;
@@ -131,15 +71,5 @@
 @media (max-width: 760px) {
   .tiles {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* 좁은 칸에는 점만 남긴다. 글은 화면 읽기 프로그램에만 들린다. */
-  .desire {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }

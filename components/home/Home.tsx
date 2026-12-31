@@ -7,10 +7,7 @@ import { Header } from "./Header";
 import styles from "./Home.module.css";
 import { Intro } from "./Intro";
 import { Tiles } from "./Tiles";
-import { isWorksOpen, showWorks } from "./view";
-
-/* 상세 페이지에 다녀와도 이어지도록 컴포넌트 밖에 둔다. 새로고침하면 비워진다. */
-const kept: { filters: Filters; scrollY: number } = { filters: {}, scrollY: 0 };
+import { isWorksOpen, kept, showWorks } from "./view";
 
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;

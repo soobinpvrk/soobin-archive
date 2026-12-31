@@ -16,6 +16,12 @@
   pointer-events: none;
 }
 
+/* 상세 화면: 스크롤되는 내용이 칸 사이로 비치지 않게 채운다. */
+.solid {
+  background: var(--color-bg);
+  pointer-events: auto;
+}
+
 .header button {
   border: 0;
   border-radius: 0;
@@ -160,7 +166,12 @@
 }
 
 .space {
+  flex: none;
   height: 52px;
+}
+
+.spaceInfo {
+  height: 98px;
 }
 
 @media (max-width: 760px) {
@@ -194,6 +205,14 @@
 
   .spaceOpen {
     height: 144px;
+  }
+
+  .spaceInfo {
+    height: 190px;
+  }
+
+  .spaceOpen.spaceInfo {
+    height: 282px;
   }
 }
 

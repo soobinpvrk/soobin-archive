@@ -1,5 +1,11 @@
-/* 화면 하나를 꽉 채우는 읽기 화면. 사이트 전역은 검은 바탕이라
-   이 페이지에서만 밝은 회색 무대로 덮는다. */
+/* 화면 하나를 꽉 채우는 읽기 화면. 헤더 아래를 밝은 회색 무대로 덮는다. */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .page {
   /* 매거진은 사이트 공통 타이포그래피를 따르지 않고 기존 서체를 그대로 쓴다. */
   --font-display: "Helvetica Neue", Helvetica, Arial, var(--font-pretendard), sans-serif;
@@ -9,8 +15,8 @@
   font-weight: 380;
   line-height: 1.8;
   word-break: normal;
-  position: fixed;
-  inset: 0;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 0 clamp(var(--gutter), 4vw, 64px);
@@ -22,91 +28,8 @@
   overflow: hidden;
 }
 
-/* breadcrumb 왼쪽, 권 탭 오른쪽. 좁은 화면에서는 탭이 아래 줄로 내려간다. */
-.header {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: 32px;
-  row-gap: 10px;
-  padding-top: calc(28px + env(safe-area-inset-top, 0px));
-  padding-bottom: 8px;
-}
-
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5em;
-  font-family: var(--font-display);
-  font-size: 1.05em;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-/* globals.css의 전역 a:hover 반전을 끄고 글자 색만 바꾼다. */
-.breadcrumb a {
-  color: #8a8a8a;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.breadcrumb a:hover,
-.breadcrumb a:focus-visible {
-  background: none;
-  color: #111111;
-}
-
-.breadcrumb a[aria-current="page"] {
-  color: #111111;
-}
-
-.separator {
-  color: #b5b5b5;
-}
-
-.tabs {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  font-family: var(--font-display);
-  font-size: 0.9em;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-/* breadcrumb 링크와 같은 방식으로 전역 a:hover 반전을 끈다. */
-.tab {
-  color: #8a8a8a;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.tab:hover,
-.tab:focus-visible {
-  background: none;
-  color: #111111;
-}
-
-.tab[aria-current="page"] {
-  color: #111111;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-}
-
 @media (min-width: 480px) {
   .page {
     font-size: 17px;
-  }
-}
-
-@media (max-width: 860px) {
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: calc(20px + env(safe-area-inset-top, 0px));
   }
 }

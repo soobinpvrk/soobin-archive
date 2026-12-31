@@ -39,11 +39,11 @@
   --color-border: #2e2e2e;
   --color-invert-bg: #ffffff;
   --color-invert-text: #000000;
-  /* 메인: 작업 칸, 어두운 표지의 칸, 펼친 선택지, 음성 칸의 선 */
+  /* 작업 칸, 어두운 표지의 칸, 펼친 선택지, 상세 화면의 정보 줄 */
   --color-tile: #141414;
   --color-tile-raised: #242424;
   --color-menu: #1f1f1f;
-  --color-rule: #6a6a6a;
+  --color-info: #b8b8b8;
 
   --content-width: 680px;
   --gutter: 24px;

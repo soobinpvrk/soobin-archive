@@ -9,10 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@types/mdx": "^2.0.14",
-    "gray-matter": "^4.0.3",
     "next": "^15.5.25",
-    "next-mdx-remote": "^6.0.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "three": "^0.180.0"

@@ -3,29 +3,23 @@
  * 배열 순서가 화면 순서이다. Self-Introduction 작업은 맨 아래에 모으고,
  * 나머지는 최근 작업부터 놓는다.
  *
- * - href가 없으면 누를 수 없는 작업으로 나온다. 외부 주소(https://)는 새 탭에서 열린다.
- * - with는 지금 화면에 나오지 않는다. 상세 화면에서 쓸 자료로 남겨 둔다.
+ * - href는 누르면 열리는 상세 화면이다. 매거진 두 권은 /extra/magazine, 나머지는 /works 아래에 있다.
+ * - site가 있으면 상세 화면이 그 주소를 안에 띄운다.
+ * - with는 상세 화면의 내용 아래에 적는다.
  * - date는 화면에 보이는 그대로 적고, year는 헤더의 year 조건에 쓴다.
  * - 완성하지 않은 작업은 넣지 않는다.
  */
-export type WorkThumb =
-  /** 표지: 자르지 않고 칸 가운데에 놓는다. raised는 어두운 표지용의 밝은 배경,
-      wide는 높이 대신 칸 너비에 맞추는 가로로 긴 그림 */
-  | {
-      kind: "cover";
-      src: string;
-      width: number;
-      height: number;
-      alt: string;
-      raised?: boolean;
-      wide?: boolean;
-    }
-  /** 사진: 칸을 꽉 채운다. position은 잘릴 때 남길 위치 */
-  | { kind: "photo"; src: string; alt: string; position?: string }
-  | { kind: "audio"; length: string; alt: string }
-  | { kind: "text"; text: string }
-  /** 인생그래프: content/life-graph.ts의 욕망을 점과 글로 나열한다 */
-  | { kind: "graph" };
+export type WorkThumb = {
+  /** 자르지 않고 칸 가운데에 놓는다. */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** 어두운 표지용의 밝은 배경 */
+  raised?: boolean;
+  /** 높이 대신 칸 너비에 맞추는 가로로 긴 그림 */
+  wide?: boolean;
+};
 
 export type Work = {
   title: string;
@@ -34,7 +28,8 @@ export type Work = {
   with: string[];
   date: string;
   year: string;
-  href?: string;
+  href: string;
+  site?: string;
   thumb: WorkThumb;
 };
 
@@ -46,8 +41,8 @@ export const WORKS: Work[] = [
     with: [],
     date: "2027. 1.",
     year: "2027",
+    href: "/works/happy-phi-year",
     thumb: {
-      kind: "cover",
       src: "/works/happy-phi-year.jpg",
       width: 1500,
       height: 1000,
@@ -62,9 +57,9 @@ export const WORKS: Work[] = [
     with: [],
     date: "2026. 12.",
     year: "2026",
-    href: "https://phi-renewal-design.vercel.app/",
+    href: "/works/phi-programs",
+    site: "https://phi-renewal-design.vercel.app/",
     thumb: {
-      kind: "cover",
       src: "/works/phi-programs.jpg",
       width: 1280,
       height: 768,
@@ -79,7 +74,8 @@ export const WORKS: Work[] = [
     with: ["심우진", "이주연", "서정민"],
     date: "2026. 12.",
     year: "2026",
-    thumb: { kind: "cover", src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
+    href: "/works/heun",
+    thumb: { src: "/works/heun.jpg", width: 990, height: 1400, alt: "매거진 흔 표지" },
   },
   {
     title: "나를 움직일 방법",
@@ -90,7 +86,6 @@ export const WORKS: Work[] = [
     year: "2026",
     href: "/extra/magazine/interviewer",
     thumb: {
-      kind: "cover",
       src: "/magazine/interviewer/p01.webp",
       width: 996,
       height: 1585,
@@ -107,7 +102,6 @@ export const WORKS: Work[] = [
     year: "2026",
     href: "/extra/magazine/interviewee",
     thumb: {
-      kind: "cover",
       src: "/magazine/interviewee/p01.webp",
       width: 996,
       height: 1585,
@@ -121,68 +115,25 @@ export const WORKS: Work[] = [
     with: ["박세희"],
     date: "2026. 10.",
     year: "2026",
-    thumb: { kind: "cover", src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버" },
+    href: "/works/doom6",
+    thumb: { src: "/works/doom6.jpg", width: 1200, height: 1200, alt: "Doom6 앨범 커버" },
   },
   {
-    title: "이미지",
+    title: "수빈이네",
     course: "Self-Introduction",
-    format: "이미지",
+    format: "웹사이트",
     with: [],
-    date: "2026. 10.",
+    date: "2026",
     year: "2026",
-    href: "/introduction/5",
+    href: "/works/subine",
+    site: "https://subine.vercel.app/",
     thumb: {
-      kind: "photo",
-      src: "/introduction/5/05.jpg",
-      alt: "노트북 자판을 두드리는 아이의 손",
-      position: "50% 68%",
+      src: "/works/subine.jpg",
+      width: 1280,
+      height: 768,
+      alt: "수빈이네 웹사이트의 첫 화면, 안녕하세요 저는",
+      wide: true,
     },
-  },
-  {
-    title: "지인 인터뷰",
-    course: "Self-Introduction",
-    format: "음성",
-    with: [],
-    date: "2026",
-    year: "2026",
-    href: "/introduction/3",
-    thumb: { kind: "audio", length: "8:13", alt: "음성, 8분 13초" },
-  },
-  {
-    title: "소설쓰기",
-    course: "Self-Introduction",
-    format: "글",
-    with: [],
-    date: "2026",
-    year: "2026",
-    href: "/introduction/2",
-    thumb: {
-      kind: "text",
-      text: "천장에는 동그란 형광등이 하나 있다. 그 옆에 화재감지기, 조금 떨어진 곳에 스프링클러.",
-    },
-  },
-  {
-    title: "자문자답 인터뷰",
-    course: "Self-Introduction",
-    format: "글",
-    with: [],
-    date: "2026",
-    year: "2026",
-    href: "/introduction/1",
-    thumb: {
-      kind: "text",
-      text: "푸들... 곱슬머리에 피부가 까매서 그런가... 친구들이 항상 갈색 푸들을 보면 저라고 했어요...",
-    },
-  },
-  {
-    title: "인생그래프",
-    course: "Self-Introduction",
-    format: "그래프",
-    with: [],
-    date: "2026",
-    year: "2026",
-    href: "/introduction/0",
-    thumb: { kind: "graph" },
   },
 ];
 
@@ -205,4 +156,18 @@ export function filterWorks(filters: Filters, skip?: FilterKey): Work[] {
 /** 한 칸의 선택지. 다른 칸에서 고른 조건에 맞는 값만 남긴다. */
 export function filterOptions(filters: Filters, key: FilterKey): string[] {
   return [...new Set(filterWorks(filters, key).map((work) => work[key]))];
+}
+
+/** 상세 화면의 주소로 작업을 찾는다. */
+export function getWork(href: string) {
+  return WORKS.find((work) => work.href === href);
+}
+
+/** 메인 순서로 앞뒤 작업. 끝에서는 처음으로 돈다. */
+export function neighbors(work: Work) {
+  const i = WORKS.indexOf(work);
+  return {
+    prev: WORKS[(i - 1 + WORKS.length) % WORKS.length],
+    next: WORKS[(i + 1) % WORKS.length],
+  };
 }
