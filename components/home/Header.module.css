@@ -46,7 +46,8 @@
   display: none;
 }
 
-.filters {
+.filters,
+.group {
   display: contents;
 }
 
@@ -108,6 +109,56 @@
   color: var(--color-invert-text);
 }
 
+.header .text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.text[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* 헤더 아래를 덮는 목록. 바깥 상자가 잘라내고 안쪽이 위에서 내려온다.
+   닫히면 visibility로 숨겨 Tab과 화면 읽기 프로그램이 들어가지 못한다. */
+.list {
+  --list-top: 52px;
+  position: absolute;
+  top: var(--list-top);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+.listOpen {
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.panel {
+  max-height: calc(100vh - var(--list-top));
+  max-height: calc(100dvh - var(--list-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--color-text);
+  background: var(--color-bg);
+  transform: translateY(-100%);
+  transition: transform 0.25s ease;
+}
+
+.listOpen .panel {
+  transform: none;
+}
+
 .space {
   height: 52px;
 }
@@ -133,11 +184,23 @@
     display: contents;
   }
 
+  .listBelowMenu {
+    --list-top: 144px;
+  }
+
   .options {
     max-height: 50vh;
   }
 
   .spaceOpen {
     height: 144px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text svg,
+  .list,
+  .panel {
+    transition: none;
   }
 }

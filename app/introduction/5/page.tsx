@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 /* 05 이미지는 MDX 본문 대신 전용 페이지로 둔다. 정적 세그먼트라
    [week] 동적 라우트보다 먼저 잡힌다. */
 export const metadata: Metadata = {
-  title: "05 이미지 — 수빈이네",
+  title: "05 이미지 — .psb",
 };
 
 export default function ImageArchivePage() {
@@ -34,7 +34,7 @@ export default function ImageArchivePage() {
 
       <div className={styles.archive}>
         <nav className={styles.breadcrumb} aria-label="현재 위치">
-          <Link href="/">수빈이네</Link>
+          <Link href="/">.psb</Link>
           <span className={styles.separator} aria-hidden="true">/</span>
           <Link href="/#introduction">Self-Introduction</Link>
           <span className={styles.separator} aria-hidden="true">/</span>

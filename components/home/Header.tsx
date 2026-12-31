@@ -1,22 +1,36 @@
 "use client";
 
 import { type FocusEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { FILTER_KEYS, type FilterKey, type Filters, filterOptions } from "@/data/works";
+import {
+  FILTER_KEYS,
+  type FilterKey,
+  type Filters,
+  filterOptions,
+  type Work,
+} from "@/data/works";
 import styles from "./Header.module.css";
+import { Index } from "./Index";
 
 type Props = {
+  /** 고른 조건에 맞는 작업. text 목록에 나온다. */
+  works: Work[];
   filters: Filters;
   onPick: (key: FilterKey, value?: string) => void;
   onHome: () => void;
 };
 
-export function Header({ filters, onPick, onHome }: Props) {
+export function Header({ works, filters, onPick, onHome }: Props) {
   /* 선택지가 펼쳐진 칸. 한 번에 하나만 열린다. */
   const [openKey, setOpenKey] = useState<FilterKey | null>(null);
   /* 좁은 화면에서 menu를 눌러 네 칸을 펼쳤는지 */
   const [menuOpen, setMenuOpen] = useState(false);
+  /* text를 눌러 목록을 펼쳤는지 */
+  const [listOpen, setListOpen] = useState(false);
   const cells = useRef<Partial<Record<FilterKey, HTMLDivElement | null>>>({});
   const menuButton = useRef<HTMLButtonElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
+  const textButton = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   const nameButton = (key: FilterKey) =>
     cells.current[key]?.querySelector<HTMLButtonElement>("button") ?? null;
@@ -35,14 +49,34 @@ export function Header({ filters, onPick, onHome }: Props) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openKey]);
 
-  /* Esc는 펼친 선택지를 먼저 닫고, 없으면 좁은 화면의 menu를 닫는다. */
+  /* 조건 칸과 목록 밖을 누르거나 뒤로 가면 목록을 닫는다. */
   useEffect(() => {
-    if (!openKey && !menuOpen) return;
+    if (!listOpen) return;
+    function onPointerDown(e: PointerEvent) {
+      const target = e.target as Node;
+      if (controls.current?.contains(target) || list.current?.contains(target)) return;
+      setListOpen(false);
+    }
+    const close = () => setListOpen(false);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("popstate", close);
+    };
+  }, [listOpen]);
+
+  /* Esc는 펼친 선택지, 목록, 좁은 화면의 menu 순으로 하나씩 닫는다. */
+  useEffect(() => {
+    if (!openKey && !listOpen && !menuOpen) return;
     function onKeyDown(e: globalThis.KeyboardEvent) {
       if (e.key !== "Escape") return;
       if (openKey) {
         nameButton(openKey)?.focus();
         setOpenKey(null);
+      } else if (listOpen) {
+        textButton.current?.focus();
+        setListOpen(false);
       } else {
         menuButton.current?.focus();
         setMenuOpen(false);
@@ -50,7 +84,7 @@ export function Header({ filters, onPick, onHome }: Props) {
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [openKey, menuOpen]);
+  }, [openKey, listOpen, menuOpen]);
 
   /* 화살표 위아래로 칸 이름과 선택지 사이를 옮겨 다닌다. */
   function onCellKeyDown(e: KeyboardEvent, key: FilterKey) {
@@ -92,10 +126,13 @@ export function Header({ filters, onPick, onHome }: Props) {
         <button
           type="button"
           className={`${styles.cell} ${styles.home}`}
-          onClick={onHome}
+          onClick={() => {
+            setListOpen(false);
+            onHome();
+          }}
           aria-label="박수빈, 처음으로"
         >
-          <span lang="ko-Hani">朴琇彬</span>
+          .psb
         </button>
 
         <button
@@ -107,70 +144,97 @@ export function Header({ filters, onPick, onHome }: Props) {
           onClick={() => {
             setMenuOpen(!menuOpen);
             setOpenKey(null);
+            setListOpen(false);
           }}
         >
           menu
         </button>
 
         <div
+          ref={controls}
           id="works-filters"
-          role="group"
-          aria-label="작업 조건"
           className={`${styles.filters} ${menuOpen ? styles.filtersOpen : ""}`}
         >
-          {FILTER_KEYS.map((key) => {
-            const picked = filters[key];
-            const isOpen = openKey === key;
-            return (
-              <div
-                key={key}
-                ref={(el) => {
-                  cells.current[key] = el;
-                }}
-                className={styles.filter}
-                onKeyDown={(e) => onCellKeyDown(e, key)}
-                onBlur={(e) => onCellBlur(e, key)}
-              >
-                <button
-                  type="button"
-                  className={styles.name}
-                  aria-expanded={isOpen}
-                  aria-controls={`works-filter-${key}`}
-                  aria-label={picked ? `${key}: ${picked}` : undefined}
-                  onClick={() => setOpenKey(isOpen ? null : key)}
+          <div role="group" aria-label="작업 조건" className={styles.group}>
+            {FILTER_KEYS.map((key) => {
+              const picked = filters[key];
+              const isOpen = openKey === key;
+              return (
+                <div
+                  key={key}
+                  ref={(el) => {
+                    cells.current[key] = el;
+                  }}
+                  className={styles.filter}
+                  onKeyDown={(e) => onCellKeyDown(e, key)}
+                  onBlur={(e) => onCellBlur(e, key)}
                 >
-                  {picked ?? key}
-                </button>
-                {picked && (
                   <button
                     type="button"
-                    className={styles.clear}
-                    aria-label={`${key} 조건 지우기`}
-                    onClick={() => choose(key)}
+                    className={styles.name}
+                    aria-expanded={isOpen}
+                    aria-controls={`works-filter-${key}`}
+                    aria-label={picked ? `${key}: ${picked}` : undefined}
+                    onClick={() => setOpenKey(isOpen ? null : key)}
                   >
-                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" strokeWidth="1.2" />
-                    </svg>
+                    {picked ?? key}
                   </button>
-                )}
-                <div id={`works-filter-${key}`} className={styles.options} hidden={!isOpen}>
-                  {isOpen &&
-                    filterOptions(filters, key).map((option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        data-option
-                        className={styles.option}
-                        aria-pressed={option === picked}
-                        onClick={() => choose(key, option === picked ? undefined : option)}
-                      >
-                        {option}
-                      </button>
-                    ))}
+                  {picked && (
+                    <button
+                      type="button"
+                      className={styles.clear}
+                      aria-label={`${key} 조건 지우기`}
+                      onClick={() => choose(key)}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" strokeWidth="1.2" />
+                      </svg>
+                    </button>
+                  )}
+                  <div id={`works-filter-${key}`} className={styles.options} hidden={!isOpen}>
+                    {isOpen &&
+                      filterOptions(filters, key).map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          data-option
+                          className={styles.option}
+                          aria-pressed={option === picked}
+                          onClick={() => choose(key, option === picked ? undefined : option)}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+          <button
+            ref={textButton}
+            type="button"
+            className={`${styles.cell} ${styles.text}`}
+            aria-expanded={listOpen}
+            aria-controls="works-list"
+            onClick={() => setListOpen(!listOpen)}
+          >
+            text
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 3.5 L6 8.5 L11 3.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          ref={list}
+          id="works-list"
+          className={`${styles.list} ${listOpen ? styles.listOpen : ""} ${
+            menuOpen ? styles.listBelowMenu : ""
+          }`}
+        >
+          <div className={styles.panel}>
+            <Index works={works} />
+          </div>
         </div>
       </header>
       {/* 고정된 헤더가 차지할 자리. 좁은 화면에서 menu를 펼치면 함께 늘어난다. */}

@@ -44,6 +44,12 @@
   height: 82%;
 }
 
+.wide {
+  display: block;
+  width: 88%;
+  height: auto;
+}
+
 .photo {
   object-fit: cover;
 }

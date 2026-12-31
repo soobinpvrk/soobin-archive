@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { type LifeNode, lifeGraphData } from "@/content/life-graph";
 import type { Work, WorkThumb } from "@/data/works";
 import styles from "./Tiles.module.css";
+import { WorkLink } from "./WorkLink";
 
 const DESIRES = lifeGraphData.filter(
   (node): node is Extract<LifeNode, { kind: "desire" }> => node.kind === "desire",
@@ -31,9 +31,9 @@ export function Tiles({ works }: { works: Work[] }) {
         return (
           <li key={work.title}>
             {work.href ? (
-              <Link href={work.href} className={styles.link}>
+              <WorkLink href={work.href} className={styles.link}>
                 {tile}
-              </Link>
+              </WorkLink>
             ) : (
               tile
             )}
@@ -53,8 +53,10 @@ function Thumb({ thumb }: { thumb: WorkThumb }) {
           alt={thumb.alt}
           width={thumb.width}
           height={thumb.height}
-          sizes="(max-width: 760px) 66vw, 22vw"
-          className={styles.cover}
+          sizes={
+            thumb.wide ? "(max-width: 760px) 88vw, 30vw" : "(max-width: 760px) 66vw, 22vw"
+          }
+          className={thumb.wide ? styles.wide : styles.cover}
           priority
         />
       );

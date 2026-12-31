@@ -5,7 +5,6 @@ import { type FilterKey, type Filters, filterWorks } from "@/data/works";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import styles from "./Home.module.css";
-import { Index } from "./Index";
 import { Intro } from "./Intro";
 import { Tiles } from "./Tiles";
 import { isWorksOpen, showWorks } from "./view";
@@ -90,10 +89,9 @@ export function Home() {
       </div>
 
       <div className={`${styles.works} ${entering ? styles.entering : ""}`}>
-        <Header filters={filters} onPick={pick} onHome={goHome} />
+        <Header works={works} filters={filters} onPick={pick} onHome={goHome} />
         <main>
           <Tiles works={works} />
-          <Index works={works} />
         </main>
         <Footer />
       </div>

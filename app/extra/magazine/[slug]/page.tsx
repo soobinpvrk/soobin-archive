@@ -18,7 +18,7 @@ export async function generateMetadata({
   const magazine = getMagazine(slug);
   if (!magazine) return {};
   return {
-    title: `${magazine.label} — 매거진 — 수빈이네`,
+    title: `${magazine.label} — 매거진 — .psb`,
     description: `${magazine.title} — ${magazine.subtitle}. 3D로 넘겨 보는 인터뷰 매거진.`,
   };
 }
@@ -34,7 +34,7 @@ export default async function MagazinePage({
     <main className={styles.page}>
       <header className={styles.header}>
         <nav className={styles.breadcrumb} aria-label="현재 위치">
-          <Link href="/">수빈이네</Link>
+          <Link href="/">.psb</Link>
           <span className={styles.separator} aria-hidden="true">/</span>
           <Link href="/#introduction">번외</Link>
           <span className={styles.separator} aria-hidden="true">/</span>

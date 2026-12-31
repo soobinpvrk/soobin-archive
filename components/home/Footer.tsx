@@ -4,9 +4,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.name} aria-hidden="true">
-        <span>朴</span>
-        <span>琇</span>
-        <span>彬</span>
+        .psb
       </div>
       <p className={styles.about}>
         박수빈은 디자이너다. 2026년 8월부터 파이 인스티튜트 오브 디자인에서 학습하고 있다. 실내
