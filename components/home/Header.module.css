@@ -99,7 +99,7 @@
   display: block;
   width: 100%;
   min-height: var(--bar-height);
-  padding: 8px var(--bar-pad);
+  padding: calc((var(--bar-height) - var(--bar-leading)) / 2) var(--bar-pad);
   border-bottom: 1px solid var(--color-text);
   background: var(--color-menu);
   color: var(--color-text);

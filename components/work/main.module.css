@@ -15,10 +15,10 @@
 @media (max-width: 760px) {
   /* 헤더와 정보 줄을 뺀 나머지 화면의 가운데에 놓는다. */
   .main {
-    --rest: 220px;
+    --rest: 188px;
     justify-content: center;
-    min-height: calc(100vh - 190px);
-    min-height: calc(100dvh - 190px);
+    min-height: calc(100vh - 158px);
+    min-height: calc(100dvh - 158px);
     padding-bottom: 12px;
   }
 
