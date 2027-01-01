@@ -6,11 +6,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import styles from "./Book.module.css";
 import { Side, type SideLayers, Waiting } from "./BookSide";
 import { Stage } from "./Stage";
+import { useNarrow } from "./useNarrow";
 
 /** 한 번에 보이는 면. 한쪽만 있으면 책이 가운데로 온다. */
 export type Face = {
@@ -55,20 +55,6 @@ const ease = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2);
 
 /** 책을 옮겨 책등이나 한 장짜리 표지를 가운데에 놓는 거리(%) */
 const shiftOf = ({ left, right }: Face) => (left && right ? 0 : right ? -25 : 25);
-
-const NARROW = "(max-width: 760px)";
-
-function useNarrow() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia(NARROW);
-      query.addEventListener("change", onChange);
-      return () => query.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(NARROW).matches,
-    () => false,
-  );
-}
 
 /** 넘겨 보는 책. 왼쪽 절반은 이전, 오른쪽 절반은 다음이다. 마우스와 좌우 키는 Stage가 받는다. */
 export function Book({

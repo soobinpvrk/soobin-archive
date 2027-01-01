@@ -6,6 +6,7 @@ import type { Layer } from "@/components/work/BookSide";
 import main from "@/components/work/main.module.css";
 import { Notes, Spec } from "@/components/work/Notes";
 import { type Reason, Reasons } from "@/components/work/Reasons";
+import { SiteFrame } from "@/components/work/SiteFrame";
 import { Stage } from "@/components/work/Stage";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { type Work, WORKS, getWork } from "@/data/works";
@@ -239,13 +240,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       return (
         <>
           <Stage href={work.href}>
-            <div className={styles.screen}>
-              <iframe
-                src={work.site}
-                title={work.title}
-                className={`${styles.site} ${styles.desktop}`}
-              />
-            </div>
+            {work.site && <SiteFrame src={work.site} title={work.title} variant="scaled" />}
           </Stage>
           <Notes work={work}>
             {PHI_SUMMARY.map(({ name, text }) => (
@@ -363,11 +358,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       return (
         <>
           <Stage href={work.href}>
-            <iframe
-              src={work.site}
-              title={work.title}
-              className={`${styles.site} ${styles.medium}`}
-            />
+            {work.site && <SiteFrame src={work.site} title={work.title} variant="dark" />}
           </Stage>
           <Notes work={work}>
             <p>
