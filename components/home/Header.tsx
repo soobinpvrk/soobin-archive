@@ -232,14 +232,12 @@ export function Header({
             ref={listButton}
             type="button"
             className={`${styles.cell} ${styles.toggle}`}
-            aria-label={listOpen ? "목록 닫기" : "목록 보기"}
+            aria-label="list, 작업 목록"
             aria-expanded={listOpen}
             aria-controls="works-list"
             onClick={() => setListOpen(!listOpen)}
           >
-            {/* 넓은 화면에서는 열려 있는 동안 목록의 마지막 칸 이름이 된다. */}
-            <span className={styles.closedName}>list</span>
-            <span className={styles.openName}>expert</span>
+            list
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
               <path
                 d={listOpen ? "M1 1 L11 11 M11 1 L1 11" : "M1 3.5 L6 8.5 L11 3.5"}

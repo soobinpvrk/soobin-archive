@@ -240,7 +240,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       return (
         <>
           <Stage href={work.href}>
-            {work.site && <SiteFrame src={work.site} title={work.title} variant="scaled" />}
+            {work.site && <SiteFrame src={work.site} title={work.title} poster={work.thumb} />}
           </Stage>
           <Notes work={work}>
             {PHI_SUMMARY.map(({ name, text }) => (
@@ -358,7 +358,7 @@ function Content({ slug, work }: { slug: string; work: Work }) {
       return (
         <>
           <Stage href={work.href}>
-            {work.site && <SiteFrame src={work.site} title={work.title} variant="dark" />}
+            {work.site && <SiteFrame src={work.site} title={work.title} dark />}
           </Stage>
           <Notes work={work}>
             <p>

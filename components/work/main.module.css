@@ -22,8 +22,8 @@
     padding-bottom: 12px;
   }
 
-  /* 사이트는 스스로 가운데 자리를 잡으므로 남는 자리를 아래로 보낸다. */
-  .main:has(iframe) {
+  /* 사이트는 헤더 바로 아래에서 시작하고 남는 자리를 아래로 보낸다. */
+  .main:has([data-site]) {
     justify-content: flex-start;
   }
 }

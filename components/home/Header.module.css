@@ -127,10 +127,6 @@
   height: var(--bar-icon);
 }
 
-.openName {
-  display: none;
-}
-
 /* 헤더 아래를 덮는 목록. 바깥 상자가 잘라내고 안쪽이 위에서 내려온다.
    닫히면 visibility로 숨겨 Tab과 화면 읽기 프로그램이 들어가지 못한다. */
 .list {
@@ -176,14 +172,6 @@
 }
 
 @media (min-width: 761px) {
-  .toggle[aria-expanded="true"] .closedName {
-    display: none;
-  }
-
-  .toggle[aria-expanded="true"] .openName {
-    display: inline;
-  }
-
   .header .option {
     padding-top: 3px;
     padding-bottom: 3px;

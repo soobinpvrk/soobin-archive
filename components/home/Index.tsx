@@ -7,7 +7,7 @@ import styles from "./Index.module.css";
 export function Index({ works }: { works: Work[] }) {
   return (
     <ul className={styles.list} aria-label="작업 목록">
-      {works.map(({ title, href, course, format, date, experts }) => (
+      {works.map(({ title, href, course, format, date }) => (
         <li key={title}>
           <Link href={href} className={styles.row}>
             <span className={`${styles.cell} ${styles.title}`}>{title}</span>
@@ -15,15 +15,7 @@ export function Index({ works }: { works: Work[] }) {
               <CourseName>{course}</CourseName>
             </span>
             <span className={styles.cell}>{format}</span>
-            <span className={styles.cell}>{date}</span>
-            <span className={`${styles.cell} ${styles.wide}`}>
-              {experts?.join(", ") ?? (
-                <>
-                  <span aria-hidden="true">–</span>
-                  <span className={styles.notice}>전문가 없음</span>
-                </>
-              )}
-            </span>
+            <span className={`${styles.cell} ${styles.date}`}>{date}</span>
           </Link>
         </li>
       ))}

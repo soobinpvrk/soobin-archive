@@ -4,9 +4,8 @@
   list-style: none;
 }
 
-/* 헤더의 다섯 칸과 선을 맞춘다. */
+/* 헤더의 칸과 선을 맞춘다. 날짜는 year와 list 두 칸을 차지한다. */
 .row {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: 6px;
@@ -23,18 +22,9 @@
   overflow-wrap: anywhere;
 }
 
-.row > .title {
+.row > .title,
+.row > .date {
   grid-column: span 2;
-}
-
-/* 화면 읽기 프로그램에만 들린다. */
-.notice {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* globals.css의 전역 a:hover 반전을 끄고 칸마다 색을 바꾼다. */
@@ -68,7 +58,8 @@
     grid-template-columns: minmax(0, 1fr) 94px 102px;
   }
 
-  .row > .title {
+  .row > .title,
+  .row > .date {
     grid-column: auto;
   }
 
